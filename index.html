@@ -31,12 +31,12 @@ a{color:var(--roxo);text-underline-offset:3px}
 .escanteio .arco{fill:none;stroke:var(--verde);stroke-width:3}
 
 /* Abas superiores */
-.abas{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--cinza);padding-left:28px;flex-wrap:wrap}
+.abas{display:flex;gap:4px;margin:18px 0 0;border-bottom:1px solid var(--cinza);padding-left:0;flex-wrap:wrap}
 .abas button{font:700 14px var(--sans);color:var(--texto-2);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;margin-bottom:-1px;cursor:pointer;transition:color .14s ease,border-color .14s ease}
 .abas button:hover{color:var(--roxo)}
 .abas button[aria-selected="true"]{color:var(--roxo);border-bottom-color:var(--roxo)}
 .painel[hidden]{display:none}
-@media (max-width:640px){.abas{padding-left:44px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas button{padding:8px 10px;font-size:13px;white-space:nowrap}}
+@media (max-width:640px){.abas{padding-left:0;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas button{padding:8px 10px;font-size:13px;white-space:nowrap}}
 
 /* Cabeçalho */
 header.topo{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-left:28px}
@@ -56,6 +56,8 @@ h1 em{font-style:normal;color:var(--roxo)}
 
 /* KPIs no topo */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 16px}
+.kpis[hidden]{display:none}
+#painelRanking,#painelRegras{margin-top:18px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .kpi{border-top:3px solid var(--texto);padding:10px 2px 0}
 .kpi.destaque{border-top-color:var(--roxo)}
@@ -173,19 +175,28 @@ i.ca{background:#F5C400;border:1px solid #C49B00}
 table.ranking{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 .ranking th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--texto-2);text-align:center;padding:7px 4px;border-bottom:2px solid var(--texto);white-space:nowrap}
 .ranking td{padding:5px 4px;border-bottom:1px solid var(--linha);text-align:center}
+#tabRank th.grupo{border-bottom:1px solid var(--cinza);color:var(--texto);padding-bottom:4px}
+#tabRank th.grupo.z4{color:var(--vermelho)}
+#tabRank th.grupo.reb{color:var(--roxo)}
+#tabRank .sep{border-left:1px solid var(--linha)}
+#tabRank td.tot{font-weight:700;color:var(--roxo);font-size:15px}
+#tabRank .curto{display:none}
+@media (max-width:640px){#tabRank .longo{display:none}#tabRank .curto{display:inline}#tabRank{font-size:12.5px}#tabRank th,#tabRank td{padding-left:3px;padding-right:3px}}
 .sim-res .ranking thead th{position:sticky;top:0;z-index:1;background:var(--fundo)}
 .ranking th.esq,.ranking td.esq{text-align:left}
-#tabSim tr.g4 td{background:#D9C3F0}
-#tabSim tr.pre td{background:#DCE8FB}
-#tabSim tr.sula td{background:#CFEFD8}
-#tabSim tr.z4 td{background:#F8D0D0}
-#tabSim tr.corte td{border-bottom:2px solid var(--vermelho)!important}
-#tabSim td.pos{font-weight:700;color:var(--texto-2)}
-#tabSim tr.z4 td.pos{color:var(--vermelho-texto)}
-#tabSim .cl{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
-#tabSim .cl img{width:22px;height:22px;flex:none}
-#tabSim .mudou{font-weight:700;color:var(--roxo)}
-#tabSim .pts{font-weight:700}
+.tab-clubes tr.g4 td{background:#D9C3F0}
+.tab-clubes tr.pre td{background:#DCE8FB}
+.tab-clubes tr.sula td{background:#CFEFD8}
+.tab-clubes tr.z4 td{background:#F8D0D0}
+.tab-clubes tr.corte td{border-bottom:2px solid var(--vermelho)!important}
+.tab-clubes td.pos{font-weight:700;color:var(--texto-2)}
+.tab-clubes tr.z4 td.pos{color:var(--vermelho-texto)}
+.tab-clubes .cl{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.tab-clubes .cl img{width:22px;height:22px;flex:none}
+.tab-clubes .mudou{font-weight:700;color:var(--roxo)}
+.tab-clubes .pts{font-weight:700}
+.tabvivo{max-width:680px}
+.tabvivo .tabela-wrap{margin-top:6px}
 .leg-zonas{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12px;color:var(--texto-2)}
 .leg-zonas i{display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.1)}
 .nota{font-size:12px;color:var(--texto-2);margin:8px 0 0;line-height:1.45}
@@ -201,7 +212,8 @@ table.ranking{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-
 @media (max-width:640px){
   .pagina{padding-top:14px}
   .escanteio{width:40px;height:40px;top:2px}
-  .abas{margin-bottom:12px}
+  .abas{margin-top:12px}
+  header.topo{padding-left:30px}
   header.topo{flex-wrap:wrap;gap:8px 12px;align-items:center}
   .logo-camp{height:42px}
   .titulos{flex:1 1 0}
@@ -227,7 +239,7 @@ table.ranking{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-
 .ir-res{display:none}
 @media (max-width:900px){.salvar-rodape .ir-res{display:inline-flex}}
 @media (max-width:520px){
-  #tabSim .oc-m{display:none}#tabSim{font-size:12.5px}
+  .tab-clubes .oc-m{display:none}.tab-clubes{font-size:12.5px}
   .jg-l1{gap:6px}
   .tm,.tm.m{flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:12.5px;line-height:1.2}
   .tm.m{flex-direction:column-reverse}
@@ -251,16 +263,48 @@ table.ranking{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-
 .vazio{padding:18px 4px;color:var(--texto-2);font-size:13.5px}
 #tabRank tr.eu td{background:var(--s1);font-weight:600}
 .detalhe-palp{margin-top:20px;padding:16px;border:1px solid var(--cinza);border-top:3px solid var(--roxo);background:var(--fundo-sutil)}
-.aovivo-box{margin-bottom:18px;padding:12px;border:1px solid var(--linha);background:var(--fundo-sutil)}
-.aovivo-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;font-weight:700;color:var(--roxo)}
+.aovivo-box{margin-top:24px;padding:8px 0 2px;border-top:3px solid var(--roxo)}
+.aovivo-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--roxo)}
 .aovivo-topo small{font-weight:500;color:var(--texto-2)}
-.aovivo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.av-card{background:#fff;border:1px solid var(--linha);padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
-.av-card.z4{border-color:#E5A1A1;background:#FDF7F7}
-.av-st{font-size:11px;font-weight:700;color:var(--texto-2);white-space:nowrap}
-.av-st.live{color:var(--vermelho)}
-.detalhe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:8px;margin-top:10px}
-.dp-card{background:#fff;border:1px solid var(--linha);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.aovivo-topo .z4-agora{display:inline-flex;align-items:center;gap:6px;color:var(--vermelho-texto)}
+.aovivo-topo img{width:20px;height:20px}
+.aovivo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 28px}
+@media (max-width:760px){.aovivo-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+.av-linha{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 46px;align-items:center;gap:6px;padding:3px 4px;border-bottom:1px solid var(--linha);font-size:12.5px;font-weight:600}
+.av-linha.z4{background:linear-gradient(90deg,#FDF2F2,transparent 80%)}
+.av-linha .t{display:flex;align-items:center;gap:6px;min-width:0}
+.av-linha .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-linha .t.m{justify-content:flex-end;text-align:right}
+.av-linha .t img{width:18px;height:18px;flex:none}
+.av-placar{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.av-placar b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--texto);background:#fff;font-size:12.5px}
+.av-placar b.av-vazio{border-color:var(--linha);background:var(--fundo-sutil)}
+.av-placar .x{font-size:11px;color:var(--texto-2)}
+.av-st{justify-self:end;font-size:10px;font-weight:700;color:var(--texto-2);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.av-st.live{color:#fff;background:var(--vermelho);padding:2px 6px}
+.av-st.fim{color:var(--texto)}
+@media (max-width:640px){
+  .aovivo-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:6px}
+  .av-linha{grid-template-columns:auto auto auto;justify-content:center;gap:2px 5px;padding:6px 2px 5px;border:1px solid var(--linha);font-size:12px}
+  .av-linha.z4{background:#FDF2F2;border-color:#E5A1A1}
+  .av-linha .t span{display:none}
+  .av-linha .t img{width:20px;height:20px}
+  .av-placar b{width:22px;height:22px;font-size:12.5px}
+  .av-st{grid-column:1/-1;justify-self:center;font-size:9.5px}
+  .av-st.live{padding:1px 5px}
+}
+.det-reb{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.det-reb img{width:20px;height:20px}
+.detalhe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:10px}
+.dp-card{background:#fff;border:1px solid var(--linha);padding:8px 10px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.dp-card .dp-real{justify-self:end}
+@media (max-width:640px){.detalhe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dp-card{grid-template-columns:auto 1fr;gap:2px 6px;padding:6px 8px}.dp-card .dp-real{grid-row:2;grid-column:1/-1;justify-self:start;font-size:11px}.dp-card .dp-pts{justify-self:end}.dp-jogo{font-size:13.5px;gap:5px}.dp-jogo img{width:20px;height:20px}}
+.dp-card.pend .dp-real{color:var(--texto-2)}
+.dp-jogo{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;white-space:nowrap}
+.dp-jogo img{width:24px;height:24px}
+.dp-jogo .x{font-size:11px;font-weight:600;opacity:.7}
+.dp-real{font-size:11.5px;opacity:.85;white-space:nowrap}
+.dp-sem{font-size:12px;font-weight:500;color:var(--texto-2)}
 .dp-card.exato{border-color:#74C293;background:#EBF8EF;color:#0B4D25}
 .dp-card.res{border-color:#8AB8E6;background:#EDF4FC;color:#123C69}
 .dp-pts{font-weight:700;white-space:nowrap}
@@ -290,23 +334,23 @@ footer.rodape p{margin:0}
 <div class="pagina">
   <svg class="escanteio" viewBox="0 0 140 140" aria-hidden="true"><path class="lados" d="M2 140V2H140"/><path class="arco" d="M2 42A40 40 0 0 0 42 2"/></svg>
 
-  <nav class="abas" role="tablist" aria-label="Navegação do Bolão">
-    <button type="button" role="tab" aria-selected="true" data-tab="palpite">Meu palpite</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="ranking" tabindex="-1">Ranking</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="regras" tabindex="-1">Regras</button>
-  </nav>
-
   <header class="topo">
     <div id="logoBox"></div>
     <div class="titulos">
       <h1>Bolão <em>Brasileirão 2026</em></h1>
-      <p class="sub">38ª rodada. Palpites fecham hoje às 21h30.</p>
+      <p class="sub" id="subTopo">38ª rodada. Palpites fecham hoje às 21h30.</p>
     </div>
     <div class="usuario-topo">
       <span class="tag-status user" id="pillUser" hidden></span>
       <span class="tag-status demo" id="pillDemo" hidden>Modo teste local</span>
     </div>
   </header>
+
+  <nav class="abas" role="tablist" aria-label="Navegação do Bolão">
+    <button type="button" role="tab" aria-selected="true" data-tab="palpite">Meu palpite</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="ranking" tabindex="-1">Ranking</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="regras" tabindex="-1">Regras</button>
+  </nav>
 
   <div class="kpis">
     <div class="kpi destaque"><b id="kpiPalp">0/10</b><span>Jogos</span></div>
@@ -385,7 +429,7 @@ footer.rodape p{margin:0}
           <p>Tabela escondida para não influenciar seus palpites.</p>
           <button type="button" class="btn pri" id="btnMostrar">Mostrar tabela</button>
         </div>
-        <div class="tabela-wrap"><table class="ranking" id="tabSim"></table></div>
+        <div class="tabela-wrap"><table class="ranking tab-clubes" id="tabSim"></table></div>
         <p class="leg-zonas">
           <span><i style="background:#D9C3F0"></i>Libertadores</span>
           <span><i style="background:#DCE8FB"></i>Pré-Libertadores</span>
@@ -403,14 +447,24 @@ footer.rodape p{margin:0}
     <div class="rank-topo">
       <div>
         <h2>Ranking</h2>
-        <p class="h2sub">Todos os palpites abrem às 21h30.</p>
+        <p class="h2sub" id="rankSub">Todos os palpites abrem às 21h30.</p>
       </div>
       <button type="button" class="btn" id="btnAtualizarRank">Atualizar</button>
     </div>
     <div id="boxLockRanking" class="aviso-lock" hidden></div>
-    <div id="boxAoVivo" class="aovivo-box" hidden></div>
     <div class="tabela-wrap"><table class="ranking" id="tabRank"></table></div>
     <div id="detalhePalp" class="detalhe-palp" hidden></div>
+    <div id="boxAoVivo" class="aovivo-box" hidden></div>
+    <div id="boxTabVivo" class="aovivo-box tabvivo" hidden>
+      <div class="aovivo-topo"><span>Tabela parcial</span><small>Com os placares do momento</small></div>
+      <div class="tabela-wrap"><table class="ranking tab-clubes" id="tabVivo"></table></div>
+      <p class="leg-zonas">
+        <span><i style="background:#D9C3F0"></i>Libertadores</span>
+        <span><i style="background:#DCE8FB"></i>Pré-Libertadores</span>
+        <span><i style="background:#CFEFD8"></i>Sul-Americana</span>
+        <span><i style="background:#F8D0D0"></i>Rebaixamento</span>
+      </p>
+    </div>
   </section>
 
   <!-- ABA 3: REGRAS -->
@@ -510,7 +564,8 @@ function atualizaRelogio() {
   }
   if (fechou) {
     kpi.textContent = "Fechado";
-    sub.textContent = "Palpites abertos no Ranking";
+    document.getElementById("subTopo").textContent = "38ª rodada. Palpites fechados, bola rolando.";
+    sub.textContent = "Veja o Ranking";
     box.className = "kpi alerta";
   } else {
     const h = Math.floor(diff / 3600000);
@@ -767,7 +822,11 @@ function calculaZonas(L) {
 }
 
 function renderTabela(L) {
-  const tab = document.getElementById("tabSim");
+  montaTabelaClubes(document.getElementById("tabSim"), L);
+  renderNotasDesempate(L);
+}
+
+function montaTabelaClubes(tab, L) {
   const Z = calculaZonas(L);
   const head = el("thead", {},
     el("tr", {},
@@ -796,7 +855,9 @@ function renderTabela(L) {
     ));
   });
   tab.replaceChildren(head, body);
+}
 
+function renderNotasDesempate(L) {
   const { VE, AM } = totaisCartoes();
   const igual = (x, y) => x.P === y.P && x.V === y.V && x.SG === y.SG && x.GP === y.GP;
   const notas = [];
@@ -1205,7 +1266,7 @@ let timerAoVivo = null;
 
 async function buscaPlacaresESPN() {
   try {
-    const r = await fetch(ESPN_URL);
+    const r = await fetch(ESPN_URL, { cache: "no-store" });
     if (!r.ok) return { placares: {}, status: {}, ok: false };
     const data = await r.json();
     const placares = {}, status = {};
@@ -1248,7 +1309,26 @@ function calculaTabelaOficial(placs) {
   }
   const VE = DADOS.desempate.vermelhos || {}, AM = DADOS.desempate.amarelos || {};
   const L = Object.values(T);
+  const igual = (x, y) => x.P === y.P && x.V === y.V && x.SG === y.SG && x.GP === y.GP;
+  const cd = (a, b) => {
+    let dp = 0, ds = 0;
+    const soma = (m, v, x, y) => {
+      if ((m !== a || v !== b) && (m !== b || v !== a)) return;
+      const ga = m === a ? x : y, gb = m === a ? y : x;
+      dp += (ga > gb ? 3 : ga === gb ? 1 : 0) - (gb > ga ? 3 : ga === gb ? 1 : 0);
+      ds += ga - gb;
+    };
+    for (const [m, v, x, y] of DADOS.desempate.jogos || []) soma(m, v, x, y);
+    for (const j of DADOS.jogos) { const e = placs[j.id]; if (Array.isArray(e)) soma(j.mandante, j.visitante, e[0], e[1]); }
+    return dp !== 0 ? dp : ds;
+  };
   L.sort((a, b) => b.P - a.P || b.V - a.V || b.SG - a.SG || b.GP - a.GP || (VE[a.clube] || 0) - (VE[b.clube] || 0) || (AM[a.clube] || 0) - (AM[b.clube] || 0) || a.clube.localeCompare(b.clube));
+  for (let p = 0; p + 1 < L.length; p++) {
+    if (igual(L[p], L[p + 1]) && (p === 0 || !igual(L[p - 1], L[p])) && (p + 2 >= L.length || !igual(L[p + 2], L[p]))) {
+      if (cd(L[p].clube, L[p + 1].clube) < 0) [L[p], L[p + 1]] = [L[p + 1], L[p]];
+      p++;
+    }
+  }
   return L;
 }
 
@@ -1257,21 +1337,26 @@ function renderBoxAoVivo(oficiais, espnStatus, rebaixOfic, espnOk) {
   if (!espnOk && Object.keys(oficiais).length === 0) { box.hidden = true; return; }
   box.hidden = false;
   const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const rebTxt = rebaixOfic.length ? ` · Z4 momento: ${rebaixOfic.join(" e ")}` : "";
   const grid = el("div", { class: "aovivo-grid" });
-  for (const j of DADOS.jogos) {
+  const ordem = [...DADOS.jogos.filter(j => j.rebaixamento), ...DADOS.jogos.filter(j => !j.rebaixamento)];
+  for (const j of ordem) {
     const p = oficiais[j.id];
-    const st = espnStatus[j.id] || { state: Array.isArray(p) ? "post" : "pre", rotulo: Array.isArray(p) ? "Oficial" : "21h30" };
-    const pl = Array.isArray(p) ? `${p[0]} x ${p[1]}` : "x";
-    grid.append(el("div", { class: "av-card" + (j.rebaixamento ? " z4" : "") },
-      el("span", {}, `${j.mandante} ${pl} ${j.visitante}`),
-      el("span", { class: "av-st" + (st.state === "in" ? " live" : "") }, st.rotulo)
+    const tem = Array.isArray(p);
+    let st = espnStatus[j.id];
+    if (!st || (tem && st.state === "pre")) st = { state: tem ? "post" : "pre", rotulo: tem ? "Oficial" : "21h30" };
+    const gol = k => el("b", { class: tem ? "" : "av-vazio" }, tem ? String(p[k]) : " ");
+    grid.append(el("div", { class: "av-linha" + (j.rebaixamento ? " z4" : ""), title: j.id },
+      el("div", { class: "t m" }, el("span", {}, j.mandante), imgEscudo(j.mandante)),
+      el("div", { class: "av-placar" }, gol(0), el("span", { class: "x" }, "x"), gol(1)),
+      el("div", { class: "t" }, imgEscudo(j.visitante), el("span", {}, j.visitante)),
+      st.state === "in" ? el("span", { class: "av-st live" }, st.rotulo) : null
     ));
   }
   box.replaceChildren(
     el("div", { class: "aovivo-topo" },
-      el("span", {}, "Placar ao vivo (ESPN)" + rebTxt),
-      el("small", {}, `Atualizado às ${hora} (auto 1 min)`)
+      el("span", {}, "Placar ao vivo"),
+      rebaixOfic.length ? el("span", { class: "z4-agora" }, "Caindo agora:", ...rebaixOfic.map(c => imgEscudo(c))) : null,
+      el("small", {}, `Atualizado às ${hora}`)
     ),
     grid
   );
@@ -1312,6 +1397,7 @@ async function carregaRanking() {
   if (!lista.length) {
     boxLock.hidden = true;
     boxVivo.hidden = true;
+    document.getElementById("boxTabVivo").hidden = true;
     tab.innerHTML = `<tbody><tr><td class="vazio esq">Ninguém enviou palpite ainda.</td></tr></tbody>`;
     return;
   }
@@ -1319,6 +1405,7 @@ async function carregaRanking() {
   if (!liberado) {
     boxLock.hidden = false;
     boxVivo.hidden = true;
+    document.getElementById("boxTabVivo").hidden = true;
     boxLock.innerHTML = "<b>Palpites abrem às 21h30.</b> Até lá aparece só quem já enviou.";
     tab.innerHTML = `<thead><tr><th class="esq">Participante</th><th>Status</th></tr></thead><tbody>` +
       lista.map(p => `<tr class="${p.codigo === estado.codigo ? "eu" : ""}"><td class="esq">${p.nome}</td><td>${p.enviou ? "Enviado" : "Pendente"}</td></tr>`).join("") +
@@ -1334,6 +1421,12 @@ async function carregaRanking() {
     rebaixOfic = [Lvivo[16].clube, Lvivo[17].clube].filter(c => CANDIDATOS_Z4.includes(c));
   }
   renderBoxAoVivo(oficiaisMesclados, espn.status, rebaixOfic, espn.ok);
+  const Lparcial = calculaTabelaOficial(oficiaisMesclados).map(r => ({
+    ...r,
+    mudou: DADOS.jogos.some(j => Array.isArray(oficiaisMesclados[j.id]) && (j.mandante === r.clube || j.visitante === r.clube))
+  }));
+  montaTabelaClubes(document.getElementById("tabVivo"), Lparcial);
+  document.getElementById("boxTabVivo").hidden = false;
   oficiais = oficiaisMesclados;
 
   if (!timerAoVivo) {
@@ -1343,28 +1436,37 @@ async function carregaRanking() {
   }
 
   boxLock.hidden = true;
+  document.getElementById("rankSub").textContent = "Pontos ao vivo, atualizados a cada minuto. Clique num nome para ver os palpites.";
   const linhas = lista.map(p => {
-    let ptsJogos = 0, ptsZ4 = 0, exatos = 0, exatosZ4 = 0;
+    let ptsJogos = 0, ptsZ4 = 0, exatos = 0, exatosZ4 = 0, resZ4 = 0, exatosOut = 0, resOut = 0;
     for (const j of DADOS.jogos) {
       const res = pontuaJogo(p.palpites?.[j.id], oficiais[j.id], j.peso);
       ptsJogos += res.pts;
       if (j.rebaixamento) ptsZ4 += res.pts;
-      if (res.tipo === "exato") { exatos++; if (j.rebaixamento) exatosZ4++; }
+      if (res.tipo === "exato") { exatos++; if (j.rebaixamento) exatosZ4++; else exatosOut++; }
+      if (res.tipo === "res") { if (j.rebaixamento) resZ4++; else resOut++; }
     }
     const reb = pontuaRebaixados(p.rebaixados, rebaixOfic);
-    return { ...p, total: ptsJogos + reb.pts, ptsJogos, ptsZ4, ptsReb: reb.pts, exatos, exatosZ4 };
+    return { ...p, total: ptsJogos + reb.pts, ptsJogos, ptsZ4, ptsReb: reb.pts, acertosReb: reb.acertos, exatos, exatosZ4, resZ4, exatosOut, resOut };
   });
 
   linhas.sort((a, b) => b.total - a.total || b.exatosZ4 - a.exatosZ4 || b.exatos - a.exatos || b.ptsReb - a.ptsReb || a.nome.localeCompare(b.nome));
 
+  const rot = (longo, curto) => [el("span", { class: "longo" }, longo), el("span", { class: "curto" }, curto)];
   const thead = el("thead", {},
     el("tr", {},
-      el("th", {}, "#"),
-      el("th", { class: "esq" }, "Participante"),
-      el("th", {}, "Total"),
-      el("th", {}, "Jogos Z4"),
-      el("th", {}, "Rebaix."),
-      el("th", {}, "Exatos")
+      el("th", { rowspan: "2" }, "#"),
+      el("th", { rowspan: "2", class: "esq" }, "Participante"),
+      el("th", { rowspan: "2" }, "Total"),
+      el("th", { colspan: "2", class: "grupo z4 sep" }, ...rot("Jogos do rebaixamento", "Z4")),
+      el("th", { rowspan: "2", class: "grupo reb sep" }, ...rot("Quem cai", "Cai")),
+      el("th", { colspan: "2", class: "grupo sep" }, ...rot("Outros jogos", "Outros"))
+    ),
+    el("tr", {},
+      el("th", { class: "sep" }, ...rot("Exatos", "Ex.")),
+      el("th", {}, ...rot("Resultado", "Res.")),
+      el("th", { class: "sep" }, ...rot("Exatos", "Ex.")),
+      el("th", {}, ...rot("Resultado", "Res."))
     )
   );
   const tbody = el("tbody");
@@ -1378,10 +1480,12 @@ async function carregaRanking() {
     },
       el("td", {}, idx + 1),
       el("td", { class: "esq" }, p.nome),
-      el("td", { style: "font-weight:700;color:var(--roxo)" }, p.total),
-      el("td", {}, p.ptsZ4),
-      el("td", {}, p.ptsReb),
-      el("td", {}, p.exatos)
+      el("td", { class: "tot" }, p.total),
+      el("td", { class: "sep" }, p.exatosZ4),
+      el("td", {}, p.resZ4),
+      el("td", { class: "sep", title: `${p.ptsReb} pts` }, `${p.acertosReb}/2`),
+      el("td", { class: "sep" }, p.exatosOut),
+      el("td", {}, p.resOut)
     ));
   });
   tab.replaceChildren(thead, tbody);
@@ -1391,20 +1495,28 @@ function mostraDetalhe(p, oficiais) {
   const det = document.getElementById("detalhePalp");
   det.hidden = false;
   det.innerHTML = "";
-  const rebTxt = (p.rebaixados || []).length ? p.rebaixados.join(" e ") : "Não escolheu";
+  const reb = p.rebaixados || [];
   det.append(
     el("h3", { style: "margin:0 0 4px" }, `Palpites de ${p.nome} (${p.total} pts)`),
-    el("p", { class: "h2sub", style: "margin:0 0 8px" }, `Rebaixados: ${rebTxt}` + (p.sorteio ? `. Sorteio: ${p.sorteio}` : ""))
+    el("p", { class: "h2sub", style: "margin:0 0 8px" },
+      "Rebaixados: ",
+      reb.length ? el("span", { class: "det-reb" }, ...reb.map(c => imgEscudo(c))) : "não escolheu",
+      p.sorteio ? `. Sorteio: ${p.sorteio}` : "")
   );
   const grid = el("div", { class: "detalhe-grid" });
   for (const j of DADOS.jogos) {
     const palp = p.palpites?.[j.id];
     const real = oficiais[j.id];
     const r = pontuaJogo(palp, real, j.peso);
-    const pTxt = Array.isArray(palp) ? `${palp[0]} × ${palp[1]}` : "sem palpite";
-    const realTxt = Array.isArray(real) ? ` (real ${real[0]}×${real[1]})` : "";
-    grid.append(el("div", { class: "dp-card " + (r.tipo === "pendente" ? "" : r.tipo) },
-      el("span", {}, `${j.mandante} ${pTxt} ${j.visitante}${realTxt}`),
+    grid.append(el("div", { class: "dp-card " + (r.tipo === "pendente" ? "pend" : r.tipo), title: j.id },
+      el("span", { class: "dp-jogo" },
+        imgEscudo(j.mandante),
+        Array.isArray(palp) ? `${palp[0]}` : null,
+        el("span", { class: "x" }, "x"),
+        Array.isArray(palp) ? `${palp[1]}` : null,
+        imgEscudo(j.visitante)
+      ),
+      Array.isArray(palp) ? el("span", { class: "dp-real" }, Array.isArray(real) ? `real ${real[0]}x${real[1]}` : "a jogar") : el("span", { class: "dp-real dp-sem" }, "sem palpite"),
       el("span", { class: "dp-pts" }, r.tipo === "pendente" ? (j.peso > 1 ? j.peso + "x" : "") : `+${r.pts}`)
     ));
   }
@@ -1427,6 +1539,7 @@ document.querySelectorAll(".abas button").forEach(btn => {
     document.getElementById("telaCodigo").hidden = tab !== "palpite" || !!estado.nome || carregando;
     document.getElementById("painelRanking").hidden = tab !== "ranking";
     document.getElementById("painelRegras").hidden = tab !== "regras";
+    document.querySelector(".kpis").hidden = tab !== "palpite";
     document.getElementById("irRes").style.display = tab === "palpite" ? "" : "none";
     if (tab === "ranking") carregaRanking();
   });
