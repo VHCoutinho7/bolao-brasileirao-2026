@@ -18,6 +18,7 @@
   accent-color:var(--roxo);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 ::selection{background:var(--s2);color:var(--roxo)}
 body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 img{object-fit:contain}
@@ -1101,8 +1102,10 @@ async function entraComCodigo(cod) {
     estado.sujo = false;
     mostraLogado();
   } catch (e) {
-    erro.textContent = "Erro ao conectar com a planilha. Tente novamente.";
+    erro.textContent = "Erro ao conectar com a planilha. Confira a implantação do Apps Script (acesso: Qualquer pessoa).";
     erro.hidden = false;
+    document.getElementById("telaCodigo").hidden = false;
+    document.getElementById("painelPalpite").hidden = true;
   } finally {
     btn.disabled = false;
     btn.textContent = "Entrar";
