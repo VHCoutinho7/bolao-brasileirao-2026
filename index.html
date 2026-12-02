@@ -451,7 +451,7 @@ footer.rodape p{margin:0}
    CONFIGURAÇÃO — COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (Web App /exec)
    Enquanto estiver vazio (""), o site roda em MODO TESTE LOCAL no navegador.
    ============================================================================ */
-const API_URL = "https://script.google.com/macros/s/AKfycbzGEdbRwb0sjILhhhXEw9_7UczFyY1o7-NNb4kEmzOMeaySEPCL7QJy0KOUvEUovEFy/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzCw3vrsIxo5B7lx9-3KEoI9HDlqbTU70BdOejL7quNvaEhWOT8nttucYMWnpRrTCsp/exec";
 const ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard";
 const ESPN_ALIASES = { "Red Bull Bragantino": "Bragantino", "Vasco da Gama": "Vasco" };
 const FECHAMENTO_ISO = "2026-12-03T00:30:00Z"; // 02/12/2026 às 21:30 (Brasília)
@@ -1085,7 +1085,7 @@ async function entraComCodigo(cod) {
   btn.disabled = true;
   btn.textContent = "Entrando...";
   try {
-    const r = await fetch(`${API_URL}?action=init&c=${encodeURIComponent(cod)}`);
+    const r = await fetch(`${API_URL}?action=init&codigo=${encodeURIComponent(cod)}`);
     const data = await r.json();
     if (!data.ok) {
       erro.textContent = data.erro || "Código não encontrado.";
