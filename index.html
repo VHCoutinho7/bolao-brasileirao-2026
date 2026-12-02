@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolão da 38ª rodada, Brasileirão 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --fundo:#FFFFFF; --fundo-sutil:#F5F5F5; --linha:#E3E3E3; --cinza:#C8C8C8;
+  --texto:#141414; --texto-2:#525252; --roxo:#400078; --roxo-escuro:#2D0056;
+  --verde:#16DE37; --verde-escuro:#008A3A;
+  --vermelho:#C62828; --vermelho-texto:#7A1414; --vermelho-sutil:#FDECEC;
+  --s1:#F1EBF6; --s2:#D9C8E8; --s3:#B392D1;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+  accent-color:var(--roxo);
+}
+*{box-sizing:border-box}
+::selection{background:var(--s2);color:var(--roxo)}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+img{object-fit:contain}
+a{color:var(--roxo);text-underline-offset:3px}
+.pagina{max-width:1240px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative}
+
+/* Marca gráfica de escanteio (identidade da referência) */
+.escanteio{position:absolute;left:max(4px,env(safe-area-inset-left,0px));top:6px;width:56px;height:56px;pointer-events:none}
+.escanteio .lados{fill:none;stroke:var(--linha);stroke-width:3}
+.escanteio .arco{fill:none;stroke:var(--verde);stroke-width:3}
+
+/* Abas superiores */
+.abas{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--cinza);padding-left:28px;flex-wrap:wrap}
+.abas button{font:700 14px var(--sans);color:var(--texto-2);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;margin-bottom:-1px;cursor:pointer;transition:color .14s ease,border-color .14s ease}
+.abas button:hover{color:var(--roxo)}
+.abas button[aria-selected="true"]{color:var(--roxo);border-bottom-color:var(--roxo)}
+.painel[hidden]{display:none}
+@media (max-width:640px){.abas{padding-left:44px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas button{padding:8px 10px;font-size:13px;white-space:nowrap}}
+
+/* Cabeçalho */
+header.topo{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-left:28px}
+@media (max-width:640px){header.topo{padding-left:0;gap:14px}}
+.logo-camp{height:64px;width:auto;display:block}
+@media (max-width:640px){.logo-camp{height:50px}}
+.titulos{flex:1 1 380px;min-width:0}
+h1{font-size:clamp(25px,3.2vw,38px);line-height:1.1;letter-spacing:-0.02em;margin:0;font-weight:700;text-wrap:balance}
+h1 em{font-style:normal;color:var(--roxo)}
+.sub{margin:6px 0 0;color:var(--texto-2);font-size:clamp(13.5px,1.45vw,15.5px);max-width:68ch;text-wrap:pretty}
+.usuario-topo{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+@media (max-width:640px){.usuario-topo{align-items:flex-start;text-align:left}}
+.tag-status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border:1px solid var(--cinza);background:var(--fundo-sutil);color:var(--texto)}
+.tag-status.user{border-color:var(--roxo);background:var(--s1);color:var(--roxo)}
+.tag-status.user small{font-size:11.5px;font-weight:500;letter-spacing:.04em;opacity:.8}
+.tag-status.demo{border-color:#C99B00;background:#FFF7D6;color:#5C4100}
+
+/* KPIs no topo */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 16px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.kpi{border-top:3px solid var(--texto);padding:10px 2px 0}
+.kpi.destaque{border-top-color:var(--roxo)}
+.kpi.alerta{border-top-color:var(--vermelho)}
+.kpi b{display:block;font-size:clamp(22px,2.5vw,30px);line-height:1.08;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.kpi.destaque b{color:var(--roxo)}
+.kpi.alerta b{color:var(--vermelho)}
+.kpi span{color:var(--texto-2);font-size:12.5px;display:block;margin-top:3px}
+
+/* Barra de controles */
+.barra-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.btn{font:600 13px var(--sans);padding:8px 14px;border:1px solid var(--texto);background:var(--fundo);color:var(--texto);cursor:pointer;border-radius:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .14s ease,color .14s ease,border-color .14s ease;min-height:36px}
+.btn:hover:not(:disabled){background:var(--s1)}
+.btn:active:not(:disabled){background:var(--s2)}
+.btn:disabled{opacity:.42;cursor:not-allowed;background:var(--fundo-sutil);border-color:var(--cinza);color:var(--texto-2)}
+.btn.pri{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.btn.pri:hover:not(:disabled){background:var(--roxo-escuro);border-color:var(--roxo-escuro)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.msg-salvo{font-size:13px;color:var(--verde-escuro);font-weight:700}
+.msg-sujo{font-size:12.5px;color:var(--vermelho);font-weight:600}
+.msg-erro{font-size:12.5px;color:var(--vermelho-texto);background:var(--vermelho-sutil);border:1px solid #E5A1A1;padding:5px 9px;font-weight:600}
+
+/* Tela de código */
+.box-codigo{max-width:460px;margin:28px auto;padding:24px;border:1px solid var(--cinza);border-top:3px solid var(--roxo);background:var(--fundo)}
+.box-codigo h2{margin:0 0 6px;font-size:20px}
+.box-codigo p{margin:0 0 14px;color:var(--texto-2);font-size:13.5px}
+.box-codigo .linha-inp{display:flex;gap:8px;flex-wrap:wrap}
+.box-codigo input{flex:1 1 180px;font:700 15px var(--sans);padding:8px 10px;border:1px solid var(--cinza);border-radius:0;text-transform:uppercase;letter-spacing:.06em;caret-color:var(--roxo);min-height:38px}
+.erro-msg{color:var(--vermelho);font-size:13px;font-weight:600;margin-top:8px}
+
+/* Grade principal: jogos à esquerda, tabela fixa à direita */
+.sim-grade{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:start;margin-top:22px}
+.sim-res{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--cinza) transparent}
+@media (max-width:900px){.sim-grade{grid-template-columns:minmax(0,1fr);gap:28px}.sim-res{position:static;max-height:none;overflow:visible;padding-right:0}}
+h2{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:-0.01em}
+.h2sub{color:var(--texto-2);font-size:13px;margin:0 0 12px;max-width:65ch}
+
+.rod-t{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--texto-2);margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--texto)}
+.rod-t:first-child{margin-top:0}
+.rod-t.z4{color:var(--vermelho);border-bottom-color:var(--vermelho)}
+.peso-tag{font-size:11px;font-weight:700;padding:2px 7px;background:var(--texto);color:#fff;letter-spacing:.03em;text-transform:none}
+.peso-tag.z4{background:var(--vermelho)}
+.peso-tag.roxo{background:var(--roxo)}
+
+/* Linhas de jogo */
+.jg{padding:10px 6px;border-bottom:1px solid var(--linha);transition:background-color .14s ease}
+.jg.z4{background:linear-gradient(90deg,#FDF2F2,transparent 75%)}
+.jg.escolhido{background:linear-gradient(90deg,var(--s1),transparent 75%)}
+.jg-l1{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tm{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm.m{justify-content:flex-end;text-align:right}
+.tm img{width:24px;height:24px;flex:none}
+.placar{display:flex;align-items:center;gap:6px;color:var(--texto-2);font-size:13px;font-weight:600}
+.gol{width:40px;height:36px;text-align:center;font:700 16px var(--sans);font-variant-numeric:tabular-nums;border:1px solid var(--cinza);color:var(--texto);background:var(--fundo);border-radius:0;caret-color:var(--roxo);-moz-appearance:textfield;transition:border-color .12s ease}
+.gol::-webkit-outer-spin-button,.gol::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gol:placeholder-shown{background:var(--fundo-sutil);border-color:var(--linha)}
+.gol:not(:placeholder-shown){border-color:var(--texto)}
+.gol:hover:not(:disabled){border-color:var(--texto-2)}
+.gol:focus{outline:2px solid var(--roxo);outline-offset:-1px;border-color:var(--roxo)}
+.gol:disabled{background:var(--fundo-sutil);color:var(--texto-2)}
+
+/* Painel de cartões e sorteio (Grêmio x Mirassol — só aparece na vitória do Grêmio por 1 gol) */
+.cart{margin:10px 0 2px;border:1px solid var(--roxo);background:#fff}
+.cart-topo{padding:7px 10px;background:var(--s1);border-bottom:1px solid var(--s2);font:700 13px var(--sans);color:var(--roxo);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cart-topo small{font-weight:500;color:var(--roxo);opacity:.85;font-size:11.5px}
+.cart-corpo{padding:10px}
+.cart-alerta{margin:0 0 6px;font-size:12.5px;color:var(--texto-2)}
+.cart-lado{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 0}
+.cart-lado img{width:22px;height:22px;flex:none}
+.cart-nome{font-weight:600;min-width:82px;font-size:13.5px}
+.cart-lado label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--texto-2)}
+.cart-lado .gol{width:42px;height:32px;font-size:14.5px}
+i.cv,i.ca{display:inline-block;width:11px;height:15px;border-radius:2px;flex:none}
+i.cv{background:#D32F2F}
+i.ca{background:#F5C400;border:1px solid #C49B00}
+.cart-tot{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--texto-2);line-height:1.5}
+.cart-tot b{color:var(--texto)}
+.cart-tot img{width:16px;height:16px;vertical-align:-3px}
+
+.sorteio-box{margin-top:10px;padding:10px;background:var(--vermelho-sutil);border:1px solid #E5A1A1}
+.sorteio-box p{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--vermelho-texto)}
+.seg{display:inline-flex;flex-wrap:nowrap;border:1px solid var(--cinza);width:100%}
+.seg button{flex:1 1 0;font:600 13px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border:0;border-left:1px solid var(--cinza);background:var(--fundo);color:var(--texto);cursor:pointer;min-height:38px;transition:background-color .14s ease,color .14s ease}
+.seg button:first-child{border-left:0}
+.seg button:hover:not(:disabled){background:var(--s1)}
+.seg button[aria-pressed="true"]{background:var(--roxo);color:#fff}
+.seg button:disabled{opacity:.5;cursor:not-allowed}
+.seg button img{width:18px;height:18px}
+
+/* Seletor dos 2 rebaixados (sincronizado automaticamente com a tabela) */
+.finais{border-top:3px solid var(--vermelho);padding-top:10px;margin:20px 0 18px}
+.finais-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.z4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.z4-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border:1px solid var(--linha);background:var(--fundo);text-align:center;transition:background-color .2s ease,border-color .2s ease}
+.z4-item img{width:34px;height:34px;flex:none}
+.z4-item .st{font-size:11.5px;color:var(--texto-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.z4-item.cai{background:#F8D0D0;border-color:var(--vermelho)}
+.z4-item.cai .st{color:var(--vermelho-texto);font-weight:700}
+.z4-hint{font-size:12px;color:var(--texto-2);margin:4px 0 0}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barra fixa de salvar no rodapé da coluna esquerda */
+.salvar-rodape{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:20;margin-top:20px;padding:10px 12px;background:#fff;border:1px solid var(--texto);box-shadow:0 -6px 18px rgba(20,20,20,.08);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.salvar-rodape .cont{font-size:13.5px;color:var(--texto-2)}
+.salvar-rodape .cont b{color:var(--roxo)}
+.salvar-rodape .acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+
+/* Tabela simulada (#tabSim — cores fiéis à referência) */
+table.ranking{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ranking th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--texto-2);text-align:center;padding:7px 4px;border-bottom:2px solid var(--texto);white-space:nowrap}
+.ranking td{padding:5px 4px;border-bottom:1px solid var(--linha);text-align:center}
+.sim-res .ranking thead th{position:sticky;top:0;z-index:1;background:var(--fundo)}
+.ranking th.esq,.ranking td.esq{text-align:left}
+#tabSim tr.g4 td{background:#D9C3F0}
+#tabSim tr.pre td{background:#DCE8FB}
+#tabSim tr.sula td{background:#CFEFD8}
+#tabSim tr.z4 td{background:#F8D0D0}
+#tabSim tr.corte td{border-bottom:2px solid var(--vermelho)!important}
+#tabSim td.pos{font-weight:700;color:var(--texto-2)}
+#tabSim tr.z4 td.pos{color:var(--vermelho-texto)}
+#tabSim .cl{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+#tabSim .cl img{width:22px;height:22px;flex:none}
+#tabSim .mudou{font-weight:700;color:var(--roxo)}
+#tabSim .pts{font-weight:700}
+.leg-zonas{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12px;color:var(--texto-2)}
+.leg-zonas i{display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.1)}
+.nota{font-size:12px;color:var(--texto-2);margin:8px 0 0;line-height:1.45}
+.nota.des{color:var(--roxo);font-weight:600}
+
+/* Esconder tabela (sem spoiler) */
+#resultado.oculto .tabela-wrap,#resultado.oculto .leg-zonas,#resultado.oculto .nota{display:none}
+.sem-spoiler{display:none;margin-top:10px;padding:22px 16px;border:1px dashed var(--texto-2);background:var(--s1);text-align:center}
+#resultado.oculto .sem-spoiler{display:block}
+.sem-spoiler p{margin:0 0 12px;color:var(--texto-2);font-size:13.5px}
+
+/* Topo compacto no celular: logo ao lado do título, selos numa linha, números numa faixa */
+@media (max-width:640px){
+  .pagina{padding-top:14px}
+  .escanteio{width:40px;height:40px;top:2px}
+  .abas{margin-bottom:12px}
+  header.topo{flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .logo-camp{height:42px}
+  .titulos{flex:1 1 0}
+  h1{font-size:22px}
+  .sub{font-size:12.5px;margin-top:2px}
+  .usuario-topo{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .tag-status{font-size:11.5px;padding:3px 8px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+  .kpi{border-top-width:2px;padding-top:6px}
+  .kpi b{font-size:17px}
+  .kpi span{font-size:10.5px;line-height:1.25}
+  .barra-ctl{padding:8px 0;gap:6px}
+  .barra-ctl .btn{min-height:32px;padding:5px 10px;font-size:12.5px}
+  #btnSalvarTopo,#btnBaixarImg,#msgSalvoTopo{display:none}
+  .sim-grade{margin-top:14px}
+  .salvar-rodape{padding:8px 10px;gap:6px}
+  .salvar-rodape .cont{font-size:12.5px}
+  .salvar-rodape .acoes{gap:6px}
+  .salvar-rodape .acoes .btn{padding:6px 8px;font-size:12.5px;min-height:38px;white-space:nowrap;flex:1 1 auto}
+}
+
+/* Atalho para a tabela (só no celular, dentro da barra de salvar) */
+.ir-res{display:none}
+@media (max-width:900px){.salvar-rodape .ir-res{display:inline-flex}}
+@media (max-width:520px){
+  #tabSim .oc-m{display:none}#tabSim{font-size:12.5px}
+  .jg-l1{gap:6px}
+  .tm,.tm.m{flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:12.5px;line-height:1.2}
+  .tm.m{flex-direction:column-reverse}
+  .tm span{max-width:100%}
+  .tm img{width:26px;height:26px}
+  .cart-lado{flex-wrap:nowrap;gap:12px}
+  .cart-nome{min-width:0;flex:1 1 auto}
+  .cart-lado .rot{display:none}
+  .gol{width:38px;height:38px;font-size:15px}
+  .salvar-rodape .cont{flex:1 1 100%}
+  .salvar-rodape .acoes{flex:1 1 100%}
+  .salvar-rodape .acoes .btn{flex:1 1 0}
+}
+
+/* Ranking e Palpites */
+.aviso-lock{padding:16px;border:1px dashed var(--texto-2);background:var(--s1);margin-bottom:16px;font-size:13.5px;color:var(--texto)}
+.tabela-wrap{overflow-x:auto}
+#tabRank tr.clicavel{cursor:pointer}
+#tabRank tr.clicavel:hover td,#tabRank tr.clicavel:focus-visible td{background:var(--s1)}
+#tabRank tr.clicavel:focus-visible{outline:2px solid var(--roxo);outline-offset:-2px}
+.vazio{padding:18px 4px;color:var(--texto-2);font-size:13.5px}
+#tabRank tr.eu td{background:var(--s1);font-weight:600}
+.detalhe-palp{margin-top:20px;padding:16px;border:1px solid var(--cinza);border-top:3px solid var(--roxo);background:var(--fundo-sutil)}
+.aovivo-box{margin-bottom:18px;padding:12px;border:1px solid var(--linha);background:var(--fundo-sutil)}
+.aovivo-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;font-weight:700;color:var(--roxo)}
+.aovivo-topo small{font-weight:500;color:var(--texto-2)}
+.aovivo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.av-card{background:#fff;border:1px solid var(--linha);padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+.av-card.z4{border-color:#E5A1A1;background:#FDF7F7}
+.av-st{font-size:11px;font-weight:700;color:var(--texto-2);white-space:nowrap}
+.av-st.live{color:var(--vermelho)}
+.detalhe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:8px;margin-top:10px}
+.dp-card{background:#fff;border:1px solid var(--linha);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.dp-card.exato{border-color:#74C293;background:#EBF8EF;color:#0B4D25}
+.dp-card.res{border-color:#8AB8E6;background:#EDF4FC;color:#123C69}
+.dp-pts{font-weight:700;white-space:nowrap}
+
+/* Regras */
+.regras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
+.regra-card{border-top:3px solid var(--texto);padding:12px 2px 0}
+.regra-card.destaque{border-top-color:var(--roxo)}
+.regra-card.z4{border-top-color:var(--vermelho)}
+.regra-card h3{margin:0 0 4px;font-size:15.5px}
+.regra-card .h2sub{margin:0}
+.h2-finais{margin:0;font-size:18px}
+.h2-res{margin:0 0 10px}
+.rank-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.rank-topo h2{margin:0}.rank-topo .h2sub{margin:2px 0 0}
+.regra-card ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--texto-2)}
+.regra-card li{margin-bottom:5px}
+.regra-card b{color:var(--texto)}
+
+footer.rodape{margin-top:40px;border-top:1px solid var(--linha);padding-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--texto-2);font-size:12px}
+footer.rodape p{margin:0}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <svg class="escanteio" viewBox="0 0 140 140" aria-hidden="true"><path class="lados" d="M2 140V2H140"/><path class="arco" d="M2 42A40 40 0 0 0 42 2"/></svg>
+
+  <nav class="abas" role="tablist" aria-label="Navegação do Bolão">
+    <button type="button" role="tab" aria-selected="true" data-tab="palpite">Meu palpite</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="ranking" tabindex="-1">Ranking</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="regras" tabindex="-1">Regras</button>
+  </nav>
+
+  <header class="topo">
+    <div id="logoBox"></div>
+    <div class="titulos">
+      <h1>Bolão <em>Brasileirão 2026</em></h1>
+      <p class="sub">38ª rodada. Palpites fecham hoje às 21h30.</p>
+    </div>
+    <div class="usuario-topo">
+      <span class="tag-status user" id="pillUser" hidden></span>
+      <span class="tag-status demo" id="pillDemo" hidden>Modo teste local</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi destaque"><b id="kpiPalp">0/10</b><span>Jogos</span></div>
+    <div class="kpi alerta"><b id="kpiReb">0/2</b><span>Rebaixados</span></div>
+    <div class="kpi"><b>61 pts</b><span>Máximo</span></div>
+    <div class="kpi" id="kpiPrazoBox"><b id="kpiPrazo">--:--</b><span id="kpiPrazoSub">Para fechar</span></div>
+  </div>
+
+  <!-- Tela de login sem código -->
+  <section id="telaCodigo" class="box-codigo" hidden>
+    <h2>Entre com seu código</h2>
+    <p>Está no seu link personalizado.</p>
+    <div class="linha-inp">
+      <input type="text" id="inpCodigo" placeholder="EX: AB12CD" autocomplete="off" aria-label="Código do participante">
+      <button type="button" class="btn pri" id="btnEntrar">Entrar</button>
+    </div>
+    <div class="erro-msg" id="erroCodigo" role="alert" hidden></div>
+  </section>
+
+  <!-- ABA 1: MEU PALPITE -->
+  <section id="painelPalpite" class="painel">
+    <div class="barra-ctl">
+      <button type="button" class="btn pri" id="btnSalvarTopo">Salvar palpite</button>
+      <button type="button" class="btn" id="btnLimpar">Limpar</button>
+      <button type="button" class="btn" id="btnOcultar" aria-pressed="false">Esconder tabela</button>
+      <button type="button" class="btn" id="btnBaixarImg">Baixar imagem</button>
+      <span class="msg-salvo" id="msgSalvoTopo" aria-live="polite" hidden></span>
+      <span class="msg-sujo" id="msgSujoTopo" hidden>Alterações não salvas</span>
+      <span class="msg-erro" id="msgErroTopo" role="alert" hidden></span>
+    </div>
+
+    <div class="sim-grade">
+      <section aria-labelledby="tJogosZ4">
+        <div class="rod-t z4">
+          <span id="tJogosZ4">Jogos do rebaixamento</span>
+          <span class="peso-tag z4">Peso 3x</span>
+        </div>
+        <div id="listaZ4"></div>
+
+        <div class="finais">
+          <div class="finais-topo">
+            <h2 class="h2-finais">Quem cai?</h2>
+            <span class="peso-tag roxo">Até 13 pts</span>
+          </div>
+          <div class="z4-grid" id="z4Grid" aria-live="polite"></div>
+          <p class="z4-hint" id="z4Hint"></p>
+        </div>
+
+        <div class="rod-t">
+          <span>Demais jogos</span>
+          <span class="peso-tag">Peso 1x</span>
+        </div>
+        <div id="listaOutros"></div>
+
+        <div class="salvar-rodape">
+          <span class="cont" id="progRodape"><b>0/10</b> jogos, <b>0/2</b> rebaixados</span>
+          <div class="acoes">
+            <span class="msg-salvo" id="msgSalvoRodape" aria-live="polite" hidden></span>
+            <button type="button" class="btn ir-res" id="irRes">Ver tabela</button>
+            <button type="button" class="btn" id="btnBaixarImgRodape">Baixar imagem</button>
+            <button type="button" class="btn pri" id="btnSalvarRodape">Salvar palpite</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sim-res" id="resultado" aria-labelledby="tRes" aria-live="polite">
+        <h2 id="tRes" class="h2-res">Como termina</h2>
+        <div class="sem-spoiler">
+          <p>Tabela escondida para não influenciar seus palpites.</p>
+          <button type="button" class="btn pri" id="btnMostrar">Mostrar tabela</button>
+        </div>
+        <div class="tabela-wrap"><table class="ranking" id="tabSim"></table></div>
+        <p class="leg-zonas">
+          <span><i style="background:#D9C3F0"></i>Libertadores</span>
+          <span><i style="background:#DCE8FB"></i>Pré-Libertadores</span>
+          <span><i style="background:#CFEFD8"></i>Sul-Americana</span>
+          <span><i style="background:#F8D0D0"></i>Rebaixamento</span>
+        </p>
+        <p class="nota des" id="notaDes"></p>
+        <p class="nota">Se o Grêmio cair, a vaga dele na Libertadores passa para a tabela.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ABA 2: RANKING E PALPITES -->
+  <section id="painelRanking" class="painel" hidden>
+    <div class="rank-topo">
+      <div>
+        <h2>Ranking</h2>
+        <p class="h2sub">Todos os palpites abrem às 21h30.</p>
+      </div>
+      <button type="button" class="btn" id="btnAtualizarRank">Atualizar</button>
+    </div>
+    <div id="boxLockRanking" class="aviso-lock" hidden></div>
+    <div id="boxAoVivo" class="aovivo-box" hidden></div>
+    <div class="tabela-wrap"><table class="ranking" id="tabRank"></table></div>
+    <div id="detalhePalp" class="detalhe-palp" hidden></div>
+  </section>
+
+  <!-- ABA 3: REGRAS -->
+  <section id="painelRegras" class="painel" hidden>
+    <h2>Regras</h2>
+    <p class="h2sub">Máximo de <b>61 pts</b>. A briga contra o rebaixamento vale 40 deles.</p>
+    <div class="regras-grid">
+      <div class="regra-card z4">
+        <h3>Jogos do rebaixamento</h3>
+        <p class="h2sub">Santos x Botafogo, Cruzeiro x Internacional e Grêmio x Mirassol.</p>
+        <ul>
+          <li><b>9 pts</b> no placar exato</li>
+          <li><b>3 pts</b> no resultado certo</li>
+        </ul>
+      </div>
+      <div class="regra-card destaque">
+        <h3>Os 2 rebaixados</h3>
+        <p class="h2sub">Entre Mirassol, Botafogo, Internacional e Grêmio.</p>
+        <ul>
+          <li><b>5 pts</b> por time certo</li>
+          <li><b>+3 pts</b> se acertar os dois</li>
+        </ul>
+      </div>
+      <div class="regra-card">
+        <h3>Demais 7 jogos</h3>
+        <ul>
+          <li><b>3 pts</b> no placar exato</li>
+          <li><b>1 pt</b> no resultado certo</li>
+        </ul>
+      </div>
+      <div class="regra-card">
+        <h3>Prazo e desempate</h3>
+        <ul>
+          <li>Fecha hoje (02/12) às <b>21h30</b>, horário de Brasília.</li>
+          <li>Empate no bolão: mais exatos no Z4, depois mais exatos no geral, depois mais pontos nos rebaixados.</li>
+          <li>Na tabela valem os critérios da CBF. Se o Grêmio vencer o Mirassol por 1 gol, os cartões decidem.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p>Tabela base após a 37ª rodada. Fecha em 02/12/2026 às 21h30 (Brasília).</p>
+  </footer>
+</div>
+
+<script src="dados.js"></script>
+<script>
+/* ============================================================================
+   CONFIGURAÇÃO — COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (Web App /exec)
+   Enquanto estiver vazio (""), o site roda em MODO TESTE LOCAL no navegador.
+   ============================================================================ */
+const API_URL = "https://script.google.com/macros/s/AKfycbzGEdbRwb0sjILhhhXEw9_7UczFyY1o7-NNb4kEmzOMeaySEPCL7QJy0KOUvEUovEFy/exec";
+const ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard";
+const ESPN_ALIASES = { "Red Bull Bragantino": "Bragantino", "Vasco da Gama": "Vasco" };
+const FECHAMENTO_ISO = "2026-12-03T00:30:00Z"; // 02/12/2026 às 21:30 (Brasília)
+const CANDIDATOS_Z4 = ["Mirassol", "Botafogo", "Internacional", "Grêmio"];
+const JOGO_CARTOES = "Grêmio x Mirassol";
+
+const estado = {
+  codigo: "",
+  nome: "",
+  palpites: {},
+  cartoes: { vm: 0, am: null, vv: 0, av: null },
+  sorteio: "",
+  rebaixados: [],
+  sujo: false,
+  bloqueado: false
+};
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(typeof k === "string" || typeof k === "number" ? document.createTextNode(k) : k);
+  return n;
+};
+const imgEscudo = (clube, cls = "") => ESCUDOS[clube] ? el("img", { src: ESCUDOS[clube], alt: clube, class: cls }) : null;
+
+function estaFechado() {
+  return Date.now() >= new Date(FECHAMENTO_ISO).getTime();
+}
+
+function atualizaRelogio() {
+  const kpi = document.getElementById("kpiPrazo");
+  const sub = document.getElementById("kpiPrazoSub");
+  const box = document.getElementById("kpiPrazoBox");
+  const diff = new Date(FECHAMENTO_ISO).getTime() - Date.now();
+  const fechou = diff <= 0;
+  if (fechou !== estado.bloqueado) {
+    estado.bloqueado = fechou;
+    renderTudo();
+  }
+  if (fechou) {
+    kpi.textContent = "Fechado";
+    sub.textContent = "Palpites abertos no Ranking";
+    box.className = "kpi alerta";
+  } else {
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    kpi.textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    sub.textContent = "Para fechar";
+    box.className = "kpi";
+  }
+}
+
+/* ============================================================================
+   TABELA SIMULADA E DESEMPATE OFICIAL DA CBF
+   ============================================================================ */
+function ehVitoriaGremio1Gol() {
+  const pGM = estado.palpites[JOGO_CARTOES];
+  return Array.isArray(pGM) && (pGM[0] - pGM[1] === 1);
+}
+
+function totaisCartoes() {
+  const VE = { ...(DADOS.desempate.vermelhos || {}) };
+  const AM = { ...(DADOS.desempate.amarelos || {}) };
+  if (ehVitoriaGremio1Gol()) {
+    VE["Grêmio"] = (VE["Grêmio"] || 0) + (estado.cartoes.vm || 0);
+    VE["Mirassol"] = (VE["Mirassol"] || 0) + (estado.cartoes.vv || 0);
+    AM["Grêmio"] = (AM["Grêmio"] || 0) + (estado.cartoes.am || 0);
+    AM["Mirassol"] = (AM["Mirassol"] || 0) + (estado.cartoes.av || 0);
+  }
+  return { VE, AM };
+}
+
+function confrontoDireto(a, b) {
+  let dp = 0, ds = 0;
+  const soma = (m, v, x, y) => {
+    if ((m !== a || v !== b) && (m !== b || v !== a)) return;
+    const ga = m === a ? x : y, gb = m === a ? y : x;
+    dp += (ga > gb ? 3 : ga === gb ? 1 : 0) - (gb > ga ? 3 : ga === gb ? 1 : 0);
+    ds += ga - gb;
+  };
+  for (const [m, v, x, y] of DADOS.desempate.jogos || []) soma(m, v, x, y);
+  for (const j of DADOS.jogos) {
+    const e = estado.palpites[j.id];
+    if (Array.isArray(e)) soma(j.mandante, j.visitante, e[0], e[1]);
+  }
+  return dp !== 0 ? dp : ds;
+}
+
+function comparaSorteio(a, b) {
+  if (ehVitoriaGremio1Gol() && ((a === "Grêmio" && b === "Mirassol") || (a === "Mirassol" && b === "Grêmio"))) {
+    if (estado.sorteio === a) return -1;
+    if (estado.sorteio === b) return 1;
+  }
+  return a.localeCompare(b);
+}
+
+function calculaTabela() {
+  const T = Object.fromEntries(DADOS.tabela.map(r => [r.clube, { ...r, mudou: false }]));
+  for (const j of DADOS.jogos) {
+    const e = estado.palpites[j.id];
+    if (!Array.isArray(e)) continue;
+    const [gm, gv] = e;
+    const m = T[j.mandante], v = T[j.visitante];
+    m.J++; v.J++; m.mudou = true; v.mudou = true;
+    m.GP += gm; m.GC += gv; m.SG += gm - gv;
+    v.GP += gv; v.GC += gm; v.SG += gv - gm;
+    if (gm > gv) { m.P += 3; m.V++; v.D++; }
+    else if (gv > gm) { v.P += 3; v.V++; m.D++; }
+    else { m.P++; v.P++; m.E++; v.E++; }
+  }
+  const { VE, AM } = totaisCartoes();
+  const L = Object.values(T);
+  const igual = (x, y) => x.P === y.P && x.V === y.V && x.SG === y.SG && x.GP === y.GP;
+
+  L.sort((a, b) =>
+    b.P - a.P || b.V - a.V || b.SG - a.SG || b.GP - a.GP ||
+    (VE[a.clube] || 0) - (VE[b.clube] || 0) ||
+    (AM[a.clube] || 0) - (AM[b.clube] || 0) ||
+    comparaSorteio(a.clube, b.clube)
+  );
+
+  for (let p = 0; p + 1 < L.length; p++) {
+    if (igual(L[p], L[p + 1]) && (p === 0 || !igual(L[p - 1], L[p])) && (p + 2 >= L.length || !igual(L[p + 2], L[p]))) {
+      if (confrontoDireto(L[p].clube, L[p + 1].clube) < 0) [L[p], L[p + 1]] = [L[p + 1], L[p]];
+      p++;
+    }
+  }
+  return L;
+}
+
+function checaEmpateCartoesGM() {
+  const { VE, AM } = totaisCartoes();
+  const vG = VE["Grêmio"] || 0, vM = VE["Mirassol"] || 0;
+  const aG = AM["Grêmio"] || 0, aM = AM["Mirassol"] || 0;
+  const vitoriaGremio1Gol = ehVitoriaGremio1Gol();
+  const empatouCartoes = vitoriaGremio1Gol && vG === vM && aG === aM;
+  return { vG, vM, aG, aM, vitoriaGremio1Gol, empatouCartoes };
+}
+
+/* ============================================================================
+   RENDERIZAÇÃO DOS JOGOS, CARTÕES/SORTEIO, REBAIXADOS E TABELA
+   ============================================================================ */
+function criaCardJogo(j) {
+  const p = estado.palpites[j.id];
+  const wrap = el("div", { class: "jg" + (j.rebaixamento ? " z4" : "") + (Array.isArray(p) ? " escolhido" : "") });
+
+  const gm = el("input", { class: "gol", type: "number", min: "0", max: "20", inputmode: "numeric", placeholder: " ", "aria-label": "Gols do " + j.mandante, disabled: estado.bloqueado });
+  const gv = el("input", { class: "gol", type: "number", min: "0", max: "20", inputmode: "numeric", placeholder: " ", "aria-label": "Gols do " + j.visitante, disabled: estado.bloqueado });
+  if (Array.isArray(p)) { gm.value = p[0]; gv.value = p[1]; }
+
+  const aoDigitar = () => {
+    const a = gm.value === "" ? null : Math.max(0, Math.min(20, parseInt(gm.value, 10)));
+    const b = gv.value === "" ? null : Math.max(0, Math.min(20, parseInt(gv.value, 10)));
+    if (a != null && b != null && !isNaN(a) && !isNaN(b)) estado.palpites[j.id] = [a, b];
+    else delete estado.palpites[j.id];
+    estado.sujo = true;
+    wrap.classList.toggle("escolhido", Array.isArray(estado.palpites[j.id]));
+    if (j.id === JOGO_CARTOES) renderPainelCartoes(wrap);
+    atualizaTabelaEProgresso();
+  };
+
+  gm.addEventListener("input", aoDigitar);
+  gv.addEventListener("input", aoDigitar);
+  gm.addEventListener("focus", () => gm.select());
+  gv.addEventListener("focus", () => gv.select());
+
+  wrap.append(
+    el("div", { class: "jg-l1" },
+      el("div", { class: "tm m" }, el("span", {}, j.mandante), imgEscudo(j.mandante)),
+      el("div", { class: "placar" }, gm, el("span", {}, "×"), gv),
+      el("div", { class: "tm" }, imgEscudo(j.visitante), el("span", {}, j.visitante))
+    )
+  );
+  if (j.id === JOGO_CARTOES) renderPainelCartoes(wrap);
+  return wrap;
+}
+
+function renderPainelCartoes(wrap) {
+  const antigo = wrap.querySelector(".cart");
+  if (antigo) antigo.remove();
+  // Só abre a caixinha de cartões quando o placar for vitória do Grêmio por exatamente 1 gol (1x0, 2x1, 3x2...)
+  if (!ehVitoriaGremio1Gol()) return;
+
+  const box = el("div", { class: "cart" });
+  box.append(el("div", { class: "cart-topo" }, el("span", {}, "Cartões em Grêmio x Mirassol"), el("small", {}, "Desempate")));
+  const corpo = el("div", { class: "cart-corpo" });
+
+  corpo.append(el("div", { class: "cart-alerta" },
+    "Vitória do Grêmio por 1 gol empata os dois em tudo. Quem tiver menos cartões fica na frente."
+  ));
+
+  const linhaTime = (clube, keyV, keyA) => {
+    const inpA = el("input", { class: "gol", type: "number", min: "0", max: "20", inputmode: "numeric", placeholder: "0", disabled: estado.bloqueado, value: estado.cartoes[keyA] != null ? estado.cartoes[keyA] : "", "aria-label": "Amarelos do " + clube });
+    const inpV = el("input", { class: "gol", type: "number", min: "0", max: "11", inputmode: "numeric", placeholder: "0", disabled: estado.bloqueado, value: estado.cartoes[keyV] != null ? estado.cartoes[keyV] : "", "aria-label": "Vermelhos do " + clube });
+    const onChange = () => {
+      estado.cartoes[keyA] = inpA.value === "" ? null : Math.max(0, Math.min(20, parseInt(inpA.value, 10) || 0));
+      estado.cartoes[keyV] = inpV.value === "" ? 0 : Math.max(0, Math.min(11, parseInt(inpV.value, 10) || 0));
+      estado.sujo = true;
+      atualizaResumoESorteio(corpo);
+      atualizaTabelaEProgresso();
+    };
+    inpA.addEventListener("input", onChange);
+    inpV.addEventListener("input", onChange);
+    return el("div", { class: "cart-lado" },
+      imgEscudo(clube),
+      el("span", { class: "cart-nome" }, clube),
+      el("label", {}, el("i", { class: "ca" }), el("span", { class: "rot" }, "Amarelos"), inpA),
+      el("label", {}, el("i", { class: "cv" }), el("span", { class: "rot" }, "Vermelhos"), inpV)
+    );
+  };
+
+  corpo.append(
+    linhaTime("Grêmio", "vm", "am"),
+    linhaTime("Mirassol", "vv", "av"),
+    el("p", { class: "cart-tot", id: "cartResumo" }),
+    el("div", { id: "sorteioSlot" })
+  );
+  box.append(corpo);
+  wrap.append(box);
+  atualizaResumoESorteio(corpo);
+}
+
+function atualizaResumoESorteio(corpo) {
+  const info = checaEmpateCartoesGM();
+  const res = corpo.querySelector("#cartResumo");
+  res.replaceChildren(
+    "Total no ano: ",
+    imgEscudo("Grêmio"), ` Grêmio `, el("b", {}, `${info.vG}V ${info.aG}A`),
+    `, `,
+    imgEscudo("Mirassol"), ` Mirassol `, el("b", {}, `${info.vM}V ${info.aM}A`)
+  );
+
+  const slot = corpo.querySelector("#sorteioSlot");
+  slot.innerHTML = "";
+  if (info.empatouCartoes) {
+    const sb = el("div", { class: "sorteio-box" },
+      el("p", {}, "Empatou também nos cartões, então vai para sorteio. Quem vence?")
+    );
+    const seg = el("div", { class: "seg", role: "group", "aria-label": "Ganhador do sorteio" });
+    for (const c of ["Grêmio", "Mirassol"]) {
+      seg.append(el("button", {
+        type: "button",
+        "aria-pressed": estado.sorteio === c ? "true" : "false",
+        disabled: estado.bloqueado,
+        onclick: () => {
+          estado.sorteio = c;
+          estado.sujo = true;
+          atualizaResumoESorteio(corpo);
+          atualizaTabelaEProgresso();
+        }
+      }, imgEscudo(c), el("span", {}, c)));
+    }
+    sb.append(seg);
+    slot.append(sb);
+  }
+}
+
+function renderSeletorZ4(tabelaAtual) {
+  const grid = document.getElementById("z4Grid");
+  const hint = document.getElementById("z4Hint");
+  const posMap = Object.fromEntries(tabelaAtual.map((r, i) => [r.clube, i + 1]));
+  const ptsMap = Object.fromEntries(tabelaAtual.map(r => [r.clube, r.P]));
+  grid.replaceChildren(...CANDIDATOS_Z4.map(c => {
+    const cai = estado.rebaixados.includes(c);
+    return el("div", { class: "z4-item" + (cai ? " cai" : ""), title: c },
+      imgEscudo(c),
+      el("span", { class: "so-leitor" }, `${c}${cai ? ", cai" : ""}`),
+      el("span", { class: "st" }, `${posMap[c]}º, ${ptsMap[c]} pts`)
+    );
+  }));
+  hint.hidden = estado.rebaixados.length === 2;
+  hint.textContent = "Preencha os jogos do rebaixamento para definir.";
+}
+
+function calculaZonas(L) {
+  const ord = L.map(r => r.clube), pos = Object.fromEntries(ord.map((c, i) => [c, i]));
+  const reb = c => pos[c] >= 16, top4 = c => pos[c] <= 3;
+  const gar = new Map(), pool = ["G", "G", "G", "G", "P"];
+  // Palmeiras já é campeão da Libertadores 2026
+  if (reb("Palmeiras") || gar.has("Palmeiras")) pool.push("G"); else gar.set("Palmeiras", "G");
+  // Final da Copa do Brasil: Palmeiras x Grêmio (vaga do Grêmio vai para a tabela se ele cair)
+  const c = "Palmeiras", v = "Grêmio";
+  let fv;
+  if (reb(c)) { pool.push("G"); fv = "P"; }
+  else if (gar.has(c) || top4(c)) { fv = "G"; pool.push("P"); }
+  else { gar.set(c, "G"); fv = "P"; }
+  if (reb(v) || gar.has(v) || top4(v)) pool.push(fv); else gar.set(v, fv);
+  pool.sort();
+  const fila = ord.filter(x => !gar.has(x) && pos[x] < 16);
+  pool.forEach((f, n) => { if (fila[n]) gar.set(fila[n], f); });
+  const z = {};
+  ord.forEach(x => z[x] = reb(x) ? "z4" : gar.get(x) === "G" ? "g4" : gar.get(x) === "P" ? "pre" : "");
+  fila.slice(pool.length, pool.length + 6).forEach(x => z[x] = "sula");
+  return z;
+}
+
+function renderTabela(L) {
+  const tab = document.getElementById("tabSim");
+  const Z = calculaZonas(L);
+  const head = el("thead", {},
+    el("tr", {},
+      el("th", {}, "#"),
+      el("th", { class: "esq" }, "Clube"),
+      el("th", {}, "P"),
+      el("th", { class: "oc-m" }, "J"),
+      el("th", {}, "V"),
+      el("th", {}, "SG"),
+      el("th", { class: "oc-m" }, "GP")
+    )
+  );
+  const body = el("tbody");
+  L.forEach((r, i) => {
+    const pos = i + 1;
+    let cls = Z[r.clube] || "";
+    if (pos === 16) cls += " corte";
+    body.append(el("tr", { class: cls.trim() },
+      el("td", { class: "pos" }, pos),
+      el("td", { class: "esq" }, el("div", { class: "cl" }, imgEscudo(r.clube), el("span", {}, r.clube))),
+      el("td", { class: "pts" + (r.mudou ? " mudou" : "") }, r.P),
+      el("td", { class: "oc-m" }, r.J),
+      el("td", {}, r.V),
+      el("td", {}, r.SG > 0 ? "+" + r.SG : r.SG),
+      el("td", { class: "oc-m" }, r.GP)
+    ));
+  });
+  tab.replaceChildren(head, body);
+
+  const { VE, AM } = totaisCartoes();
+  const igual = (x, y) => x.P === y.P && x.V === y.V && x.SG === y.SG && x.GP === y.GP;
+  const notas = [];
+  for (let p = 0; p + 1 < L.length; p++) {
+    const a = L[p], b = L[p + 1];
+    if (!igual(a, b)) continue;
+    const dois = (p === 0 || !igual(L[p - 1], a)) && (p + 2 >= L.length || !igual(L[p + 2], a));
+    const h = dois ? confrontoDireto(a.clube, b.clube) : 0;
+    const motivo = h ? "confronto direto"
+      : (VE[a.clube] || 0) !== (VE[b.clube] || 0) ? `menos cartões vermelhos (${VE[a.clube] || 0} a ${VE[b.clube] || 0})`
+      : (AM[a.clube] || 0) !== (AM[b.clube] || 0) ? `menos cartões amarelos (${AM[a.clube] || 0} a ${AM[b.clube] || 0})`
+      : estado.sorteio ? "sorteio" : "sorteio (escolha o ganhador em Grêmio x Mirassol)";
+    notas.push(`${a.clube} à frente de ${b.clube} por ${motivo}`);
+  }
+  document.getElementById("notaDes").textContent = notas.length ? notas.join(". ") + "." : "";
+}
+
+function atualizaTabelaEProgresso() {
+  const L = calculaTabela();
+  const jogosZ4Ids = DADOS.jogos.filter(j => j.rebaixamento).map(j => j.id);
+  const algumZ4 = jogosZ4Ids.some(id => Array.isArray(estado.palpites[id]));
+  estado.rebaixados = algumZ4 ? [L[16].clube, L[17].clube].filter(c => CANDIDATOS_Z4.includes(c)) : [];
+  renderTabela(L);
+  renderSeletorZ4(L);
+
+  const nPalp = Object.keys(estado.palpites).length;
+  const nReb = estado.rebaixados.length;
+  document.getElementById("kpiPalp").textContent = `${nPalp}/10`;
+  document.getElementById("kpiReb").textContent = `${nReb}/2`;
+  document.getElementById("progRodape").innerHTML = `<b>${nPalp}/10</b> jogos, <b>${nReb}/2</b> rebaixados`;
+  document.getElementById("msgSujoTopo").hidden = !estado.sujo;
+  if (estado.sujo) {
+    document.getElementById("msgSalvoTopo").hidden = true;
+    document.getElementById("msgSalvoRodape").hidden = true;
+  }
+  const travado = estado.bloqueado || !estado.codigo;
+  document.getElementById("btnSalvarTopo").disabled = travado;
+  document.getElementById("btnSalvarRodape").disabled = travado;
+  document.getElementById("btnLimpar").disabled = estado.bloqueado;
+}
+
+function renderTudo() {
+  const listaZ4 = document.getElementById("listaZ4");
+  const listaOutros = document.getElementById("listaOutros");
+  listaZ4.innerHTML = "";
+  listaOutros.innerHTML = "";
+  for (const j of DADOS.jogos) {
+    const card = criaCardJogo(j);
+    (j.rebaixamento ? listaZ4 : listaOutros).append(card);
+  }
+  atualizaTabelaEProgresso();
+}
+
+/* ============================================================================
+   PONTUAÇÃO DO BOLÃO (PESO 3x NO Z4, 1x NOS DEMAIS, 5+5+3 NOS 2 REBAIXADOS)
+   ============================================================================ */
+function pontuaJogo(palp, real, peso) {
+  if (!Array.isArray(palp) || !Array.isArray(real)) return { pts: 0, tipo: "pendente" };
+  const [pm, pv] = palp, [rm, rv] = real;
+  if (pm === rm && pv === rv) return { pts: 3 * peso, tipo: "exato" };
+  if (Math.sign(pm - pv) === Math.sign(rm - rv)) return { pts: 1 * peso, tipo: "res" };
+  return { pts: 0, tipo: "erro" };
+}
+
+function pontuaRebaixados(palpReb, realReb) {
+  if (!Array.isArray(realReb) || realReb.length === 0) return { pts: 0, acertos: 0 };
+  const setReal = new Set(realReb);
+  const acertos = (palpReb || []).filter(c => setReal.has(c)).length;
+  return { pts: acertos * 5 + (acertos === 2 ? 3 : 0), acertos };
+}
+
+/* ============================================================================
+   BAIXAR IMAGEM DO PALPITE (PNG 1080x1350 PARA WHATSAPP)
+   ============================================================================ */
+const carregaImg = src => new Promise(res => {
+  const i = new Image();
+  i.onload = () => res(i);
+  i.onerror = () => res(null);
+  i.src = src;
+});
+
+async function baixarImagemPalpite() {
+  const botoes = ["btnBaixarImg", "btnBaixarImgRodape"].map(id => document.getElementById(id));
+  const rotulos = botoes.map(b => b.textContent);
+  botoes.forEach(b => { b.disabled = true; b.textContent = "Gerando..."; });
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const L = calculaTabela();
+    const Z = calculaZonas(L);
+    const imgs = Object.fromEntries(await Promise.all(DADOS.tabela.map(async r => [r.clube, ESCUDOS[r.clube] ? await carregaImg(ESCUDOS[r.clube]) : null])));
+    const logo = typeof LOGO_CAMP !== "undefined" ? await carregaImg(LOGO_CAMP) : null;
+
+    const motivoQueda = {};
+    if (ehVitoriaGremio1Gol()) {
+      const { VE, AM } = totaisCartoes();
+      const igual = (x, y) => x.P === y.P && x.V === y.V && x.SG === y.SG && x.GP === y.GP;
+      const ref = L[15];
+      [16, 17].forEach(i => {
+        const r = L[i];
+        if (!igual(r, ref)) return;
+        const dois = !igual(L[14], ref) && i === 16 && !igual(L[17], ref);
+        if (dois && confrontoDireto(ref.clube, r.clube)) return;
+        motivoQueda[r.clube] = (VE[r.clube] || 0) !== (VE[ref.clube] || 0) ? "Caiu nos vermelhos"
+          : (AM[r.clube] || 0) !== (AM[ref.clube] || 0) ? "Caiu nos amarelos"
+          : "Caiu no sorteio";
+      });
+    }
+
+    const W = 1080, H = 1350, M = 72;
+    const COR = { texto: "#141414", t2: "#525252", linha: "#E3E3E3", cinza: "#C8C8C8", roxo: "#400078", verm: "#C62828", vermT: "#7A1414", sutil: "#F5F5F5", z4: "#F8D0D0", z4Leve: "#FDF2F2", g4: "#D9C3F0", pre: "#DCE8FB", sula: "#CFEFD8", verde: "#16DE37" };
+    const F = (peso, tam) => `${peso} ${tam}px Poppins, Arial, sans-serif`;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+
+    const texto = (t, x, y, fonte, cor, alinha = "left", maxW = 0) => {
+      let tam = parseInt(fonte.split(" ")[1], 10);
+      const peso = fonte.split(" ")[0];
+      ctx.font = F(peso, tam);
+      while (maxW && tam > 12 && ctx.measureText(t).width > maxW) ctx.font = F(peso, --tam);
+      ctx.fillStyle = cor;
+      ctx.textAlign = alinha;
+      ctx.fillText(t, x, y);
+      return ctx.measureText(t).width;
+    };
+    const escudo = (clube, x, y, tam) => { const im = imgs[clube]; if (im) ctx.drawImage(im, x, y - tam / 2, tam, tam); };
+    const linha = (x1, y1, x2, y2, cor, lw) => { ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    const rotulo = (t, x, y, w, cor, tag) => {
+      ctx.textBaseline = "alphabetic";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "1.5px";
+      texto(t.toUpperCase(), x, y, F(700, 17), cor);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      if (tag) {
+        ctx.font = F(700, 15);
+        const tw = ctx.measureText(tag).width + 20;
+        ctx.fillStyle = cor;
+        ctx.fillRect(x + w - tw, y - 20, tw, 27);
+        texto(tag, x + w - 10, y - 1, F(700, 15), "#FFFFFF", "right");
+      }
+      linha(x, y + 13, x + w, y + 13, cor, 2);
+      ctx.textBaseline = "middle";
+    };
+    const larguraFlag = t => { ctx.font = F(700, 13); return ctx.measureText(t).width + 16; };
+    const flag = (t, x, yc) => {
+      const w = larguraFlag(t);
+      ctx.fillStyle = COR.verm;
+      ctx.fillRect(x, yc - 11, w, 22);
+      texto(t, x + 8, yc + 1, F(700, 13), "#FFFFFF");
+    };
+
+    linha(30, 180, 30, 30, COR.linha, 5);
+    linha(30, 30, 180, 30, COR.linha, 5);
+    ctx.strokeStyle = COR.verde; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(30, 30, 58, 0, Math.PI / 2); ctx.stroke();
+
+    if (logo) {
+      const lh = 104, lw = logo.width * lh / logo.height;
+      ctx.drawImage(logo, W - M - lw, 64, lw, lh);
+    }
+    ctx.textBaseline = "alphabetic";
+    const w1 = texto("Bolão ", M, 122, F(700, 50), COR.texto);
+    texto("Brasileirão 2026", M + w1, 122, F(700, 50), COR.roxo);
+    texto(`Palpite de ${estado.nome || "Participante"}`, M, 164, F(600, 25), COR.texto, "left", 640);
+    texto("38ª rodada, 02/12/2026", M, 196, F(500, 19), COR.t2);
+    linha(M, 228, W - M, 228, COR.texto, 2);
+    ctx.textBaseline = "middle";
+
+    const colW = 456, xE = M, xD = M + colW + 40, wD = W - M - xD;
+
+    const linhaJogo = (j, x, yc, w, alto, forte) => {
+      const p = estado.palpites[j.id];
+      const cx = x + w / 2, bw = forte ? 42 : 38, bh = forte ? 44 : 38, crest = forte ? 32 : 28;
+      if (forte) { ctx.fillStyle = COR.z4Leve; ctx.fillRect(x, yc - alto / 2, w, alto); }
+      linha(x, yc + alto / 2, x + w, yc + alto / 2, COR.linha, 1.5);
+      [[cx - 12 - bw, 0], [cx + 12, 1]].forEach(([bx, k]) => {
+        ctx.fillStyle = Array.isArray(p) ? "#FFFFFF" : COR.sutil;
+        ctx.fillRect(bx, yc - bh / 2, bw, bh);
+        ctx.strokeStyle = Array.isArray(p) ? COR.texto : COR.cinza; ctx.lineWidth = 2;
+        ctx.strokeRect(bx, yc - bh / 2, bw, bh);
+        texto(Array.isArray(p) ? String(p[k]) : "", bx + bw / 2, yc + 1, F(700, forte ? 24 : 21), COR.texto, "center");
+      });
+      texto("x", cx, yc, F(600, 16), COR.t2, "center");
+      const xcM = cx - 12 - bw - 10 - crest, xcV = cx + 12 + bw + 10;
+      escudo(j.mandante, xcM, yc, crest);
+      escudo(j.visitante, xcV, yc, crest);
+      const fonte = forte ? F(700, 20) : F(600, 18);
+      texto(j.mandante, xcM - 10, yc, fonte, COR.texto, "right", xcM - 10 - x - 4);
+      texto(j.visitante, xcV + crest + 10, yc, fonte, COR.texto, "left", x + w - (xcV + crest + 10) - 4);
+    };
+
+    rotulo("Jogos do rebaixamento", xE, 284, colW, COR.verm, "Peso 3x");
+    let y = 336;
+    DADOS.jogos.filter(j => j.rebaixamento).forEach(j => { linhaJogo(j, xE, y, colW, 62, true); y += 62; });
+
+    rotulo("Quem cai", xE, y + 46, colW, COR.verm, "Até 13 pts");
+    const yChip = y + 72, chipW = (colW - 12) / 2;
+    const chipH = estado.rebaixados.some(c => motivoQueda[c]) ? 80 : 60;
+    [0, 1].forEach(k => {
+      const c = estado.rebaixados[k], x = xE + k * (chipW + 12);
+      ctx.fillStyle = c ? COR.z4 : COR.sutil;
+      ctx.fillRect(x, yChip, chipW, chipH);
+      ctx.strokeStyle = c ? COR.verm : COR.cinza; ctx.lineWidth = 2;
+      ctx.strokeRect(x, yChip, chipW, chipH);
+      if (c) {
+        escudo(c, x + 14, yChip + chipH / 2, 32);
+        if (motivoQueda[c]) {
+          texto(c, x + 56, yChip + 27, F(700, 19), COR.vermT, "left", chipW - 64);
+          flag(motivoQueda[c], x + 56, yChip + 55);
+        } else {
+          texto(c, x + 56, yChip + chipH / 2 + 1, F(700, 19), COR.vermT, "left", chipW - 64);
+        }
+      } else {
+        texto("A definir", x + chipW / 2, yChip + chipH / 2 + 1, F(500, 17), COR.t2, "center");
+      }
+    });
+
+    y = yChip + chipH + 58;
+    rotulo("Demais jogos", xE, y, colW, COR.texto, "Peso 1x");
+    y += 50;
+    DADOS.jogos.filter(j => !j.rebaixamento).forEach(j => { linhaJogo(j, xE, y, colW, 52, false); y += 52; });
+
+    rotulo("Como termina", xD, 284, wD, COR.roxo);
+    texto("P", xD + wD - 86, 318, F(700, 14), COR.t2, "right");
+    texto("SG", xD + wD - 14, 318, F(700, 14), COR.t2, "right");
+    const rowH = 39, y0 = 334;
+    L.forEach((r, i) => {
+      const top = y0 + i * rowH, yc = top + rowH / 2, z = Z[r.clube];
+      ctx.fillStyle = z === "g4" ? COR.g4 : z === "pre" ? COR.pre : z === "sula" ? COR.sula : z === "z4" ? COR.z4 : "#FFFFFF";
+      ctx.fillRect(xD, top, wD, rowH - 1);
+      if (!z) linha(xD, top + rowH - 1, xD + wD, top + rowH - 1, COR.linha, 1);
+      texto(String(i + 1), xD + 26, yc + 1, F(700, 17), z === "z4" ? COR.vermT : COR.t2, "center");
+      escudo(r.clube, xD + 50, yc, 24);
+      const mq = motivoQueda[r.clube];
+      const wf = mq ? larguraFlag(mq) + 10 : 0;
+      const wn = texto(r.clube, xD + 84, yc + 1, F(600, 18), COR.texto, "left", wD - 84 - 120 - wf);
+      if (mq) flag(mq, xD + 84 + wn + 10, yc);
+      texto(String(r.P), xD + wD - 86, yc + 1, F(700, 18), r.mudou ? COR.roxo : COR.texto, "right");
+      texto(r.SG > 0 ? "+" + r.SG : String(r.SG), xD + wD - 14, yc + 1, F(500, 17), COR.t2, "right");
+      if (i === 15) linha(xD, top + rowH - 1, xD + wD, top + rowH - 1, COR.verm, 3);
+    });
+
+    let lx = xD, ly = y0 + 20 * rowH + 30;
+    [["Libertadores", COR.g4], ["Pré-Libertadores", COR.pre], ["Sul-Americana", COR.sula], ["Rebaixamento", COR.z4]].forEach(([t, c]) => {
+      ctx.font = F(500, 15);
+      const tw = ctx.measureText(t).width + 30;
+      if (lx + tw > xD + wD) { lx = xD; ly += 28; }
+      ctx.fillStyle = c; ctx.fillRect(lx, ly - 8, 16, 16);
+      texto(t, lx + 22, ly + 1, F(500, 15), COR.t2);
+      lx += tw + 10;
+    });
+
+    linha(M, H - 96, W - M, H - 96, COR.linha, 2);
+    texto("Bolão da 38ª rodada", M, H - 60, F(600, 18), COR.texto);
+    texto("Fecha hoje às 21h30", W - M, H - 60, F(500, 18), COR.t2, "right");
+
+    const a = document.createElement("a");
+    a.download = `bolao-brasileirao-${(estado.nome || "palpite").toLowerCase().replace(/\s+/g, "-")}.png`;
+    a.href = cv.toDataURL("image/png");
+    a.click();
+  } finally {
+    botoes.forEach((b, i) => { b.disabled = false; b.textContent = rotulos[i]; });
+  }
+}
+
+/* ============================================================================
+   COMUNICAÇÃO COM GOOGLE APPS SCRIPT (OU MODO TESTE LOCAL)
+   ============================================================================ */
+const STORAGE_KEY = "bolao_br2026_demo_v2";
+
+function carregaDemo() {
+  document.getElementById("pillDemo").hidden = false;
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const db = raw ? JSON.parse(raw) : { participantes: { DEMO01: { nome: "Vitor (Teste)", palpites: {}, cartoes: { vm: 0, am: null, vv: 0, av: null }, sorteio: "", rebaixados: [] } }, oficiais: {}, rebaixadosOficiais: [] };
+  const c = estado.codigo || "DEMO01";
+  if (!db.participantes[c]) db.participantes[c] = { nome: `Participante ${c}`, palpites: {}, cartoes: { vm: 0, am: null, vv: 0, av: null }, sorteio: "", rebaixados: [] };
+  const u = db.participantes[c];
+  estado.codigo = c;
+  estado.nome = u.nome;
+  estado.palpites = u.palpites || {};
+  estado.cartoes = u.cartoes || { vm: 0, am: null, vv: 0, av: null };
+  estado.sorteio = u.sorteio || "";
+  estado.rebaixados = u.rebaixados || [];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  mostraLogado();
+}
+
+async function entraComCodigo(cod) {
+  cod = (cod || "").trim().toUpperCase();
+  const erro = document.getElementById("erroCodigo");
+  const btn = document.getElementById("btnEntrar");
+  erro.hidden = true;
+  if (!cod) { erro.textContent = "Digite o seu código."; erro.hidden = false; return; }
+  estado.codigo = cod;
+  if (!API_URL) { carregaDemo(); return; }
+
+  btn.disabled = true;
+  btn.textContent = "Entrando...";
+  try {
+    const r = await fetch(`${API_URL}?action=init&c=${encodeURIComponent(cod)}`);
+    const data = await r.json();
+    if (!data.ok) {
+      erro.textContent = data.erro || "Código não encontrado.";
+      erro.hidden = false;
+      document.getElementById("telaCodigo").hidden = false;
+      document.getElementById("painelPalpite").hidden = true;
+      return;
+    }
+    estado.nome = data.nome;
+    estado.palpites = data.palpite?.palpites || {};
+    estado.cartoes = data.palpite?.cartoes || { vm: 0, am: null, vv: 0, av: null };
+    estado.sorteio = data.palpite?.sorteio || "";
+    estado.rebaixados = data.palpite?.rebaixados || [];
+    estado.sujo = false;
+    mostraLogado();
+  } catch (e) {
+    erro.textContent = "Erro ao conectar com a planilha. Tente novamente.";
+    erro.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Entrar";
+  }
+}
+
+function mostraLogado() {
+  document.getElementById("telaCodigo").hidden = true;
+  document.getElementById("painelPalpite").hidden = false;
+  const pill = document.getElementById("pillUser");
+  pill.replaceChildren(estado.nome, el("small", {}, estado.codigo));
+  pill.hidden = false;
+  renderTudo();
+}
+
+function avisaErro(txt) {
+  const e = document.getElementById("msgErroTopo");
+  e.textContent = txt;
+  e.hidden = !txt;
+}
+
+async function salvarPalpite() {
+  if (estado.bloqueado) return;
+  const info = checaEmpateCartoesGM();
+  if (info.vitoriaGremio1Gol && info.empatouCartoes && !estado.sorteio) {
+    avisaErro("Escolha quem vence o sorteio em Grêmio x Mirassol.");
+    document.querySelector(".sorteio-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const btns = [document.getElementById("btnSalvarTopo"), document.getElementById("btnSalvarRodape")];
+  const msgs = [document.getElementById("msgSalvoTopo"), document.getElementById("msgSalvoRodape")];
+  avisaErro("");
+  btns.forEach(b => { b.disabled = true; b.textContent = "Salvando..."; });
+
+  const payload = {
+    action: "save",
+    codigo: estado.codigo,
+    palpites: estado.palpites,
+    cartoes: ehVitoriaGremio1Gol() ? estado.cartoes : { vm: 0, am: null, vv: 0, av: null },
+    sorteio: info.empatouCartoes ? estado.sorteio : "",
+    rebaixados: estado.rebaixados
+  };
+
+  if (!API_URL) {
+    const db = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"participantes":{},"oficiais":{},"rebaixadosOficiais":[]}');
+    db.participantes[estado.codigo] = { nome: estado.nome, ...payload };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    estado.sujo = false;
+    btns.forEach(b => b.textContent = "Salvar palpite");
+    msgs.forEach(m => { m.textContent = "Salvo localmente (modo teste)"; m.hidden = false; });
+    atualizaTabelaEProgresso();
+    return;
+  }
+
+  try {
+    const r = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json();
+    if (!data.ok) avisaErro(data.erro || "Não foi possível salvar. Tente de novo.");
+    else {
+      estado.sujo = false;
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      msgs.forEach(m => { m.textContent = "Salvo às " + hora; m.hidden = false; });
+    }
+  } catch (e) {
+    avisaErro("Sem conexão com a planilha. Tente salvar de novo.");
+  } finally {
+    btns.forEach(b => b.textContent = "Salvar palpite");
+    atualizaTabelaEProgresso();
+  }
+}
+
+let timerAoVivo = null;
+
+async function buscaPlacaresESPN() {
+  try {
+    const r = await fetch(ESPN_URL);
+    if (!r.ok) return { placares: {}, status: {}, ok: false };
+    const data = await r.json();
+    const placares = {}, status = {};
+    const norm = n => ESPN_ALIASES[n] || n;
+    for (const ev of data.events || []) {
+      const comp = (ev.competitions || [])[0];
+      if (!comp) continue;
+      const st = (ev.status && ev.status.type) || (comp.status && comp.status.type) || {};
+      const cs = comp.competitors || [];
+      const hm = cs.find(c => c.homeAway === "home") || cs[0];
+      const aw = cs.find(c => c.homeAway === "away") || cs[1];
+      if (!hm || !aw) continue;
+      const key = `${norm(hm.team?.displayName || "")} x ${norm(aw.team?.displayName || "")}`;
+      if (st.state === "in" || st.state === "post") {
+        const g1 = parseInt(hm.score, 10), g2 = parseInt(aw.score, 10);
+        if (!isNaN(g1) && !isNaN(g2)) placares[key] = [g1, g2];
+      }
+      status[key] = {
+        state: st.state || "pre",
+        rotulo: st.state === "post" ? "Fim" : st.state === "in" ? (comp.status?.displayClock || st.shortDetail || "Ao vivo") : "21h30"
+      };
+    }
+    return { placares, status, ok: true };
+  } catch (_) {
+    return { placares: {}, status: {}, ok: false };
+  }
+}
+
+function calculaTabelaOficial(placs) {
+  const T = Object.fromEntries(DADOS.tabela.map(r => [r.clube, { ...r }]));
+  for (const j of DADOS.jogos) {
+    const e = placs[j.id];
+    if (!Array.isArray(e)) continue;
+    const [gm, gv] = e, m = T[j.mandante], v = T[j.visitante];
+    m.J++; v.J++; m.GP += gm; m.GC += gv; m.SG += gm - gv;
+    v.GP += gv; v.GC += gm; v.SG += gv - gm;
+    if (gm > gv) { m.P += 3; m.V++; v.D++; }
+    else if (gv > gm) { v.P += 3; v.V++; m.D++; }
+    else { m.P++; v.P++; m.E++; v.E++; }
+  }
+  const VE = DADOS.desempate.vermelhos || {}, AM = DADOS.desempate.amarelos || {};
+  const L = Object.values(T);
+  L.sort((a, b) => b.P - a.P || b.V - a.V || b.SG - a.SG || b.GP - a.GP || (VE[a.clube] || 0) - (VE[b.clube] || 0) || (AM[a.clube] || 0) - (AM[b.clube] || 0) || a.clube.localeCompare(b.clube));
+  return L;
+}
+
+function renderBoxAoVivo(oficiais, espnStatus, rebaixOfic, espnOk) {
+  const box = document.getElementById("boxAoVivo");
+  if (!espnOk && Object.keys(oficiais).length === 0) { box.hidden = true; return; }
+  box.hidden = false;
+  const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const rebTxt = rebaixOfic.length ? ` · Z4 momento: ${rebaixOfic.join(" e ")}` : "";
+  const grid = el("div", { class: "aovivo-grid" });
+  for (const j of DADOS.jogos) {
+    const p = oficiais[j.id];
+    const st = espnStatus[j.id] || { state: Array.isArray(p) ? "post" : "pre", rotulo: Array.isArray(p) ? "Oficial" : "21h30" };
+    const pl = Array.isArray(p) ? `${p[0]} x ${p[1]}` : "x";
+    grid.append(el("div", { class: "av-card" + (j.rebaixamento ? " z4" : "") },
+      el("span", {}, `${j.mandante} ${pl} ${j.visitante}`),
+      el("span", { class: "av-st" + (st.state === "in" ? " live" : "") }, st.rotulo)
+    ));
+  }
+  box.replaceChildren(
+    el("div", { class: "aovivo-topo" },
+      el("span", {}, "Placar ao vivo (ESPN)" + rebTxt),
+      el("small", {}, `Atualizado às ${hora} (auto 1 min)`)
+    ),
+    grid
+  );
+}
+
+async function carregaRanking() {
+  const boxLock = document.getElementById("boxLockRanking");
+  const boxVivo = document.getElementById("boxAoVivo");
+  const tab = document.getElementById("tabRank");
+  const det = document.getElementById("detalhePalp");
+  det.hidden = true;
+
+  let lista = [], oficiais = {}, rebaixOfic = [], liberado = estaFechado();
+
+  if (!API_URL) {
+    const db = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"participantes":{},"oficiais":{},"rebaixadosOficiais":[]}');
+    oficiais = db.oficiais || {};
+    rebaixOfic = db.rebaixadosOficiais || [];
+    lista = Object.entries(db.participantes).map(([cod, d]) => ({
+      codigo: cod, nome: d.nome, enviou: Object.keys(d.palpites || {}).length > 0,
+      palpites: d.palpites || {}, cartoes: d.cartoes || {}, sorteio: d.sorteio || "", rebaixados: d.rebaixados || []
+    }));
+  } else {
+    tab.innerHTML = "<tbody><tr><td>Carregando ranking...</td></tr></tbody>";
+    try {
+      const r = await fetch(`${API_URL}?action=ranking`);
+      const data = await r.json();
+      lista = data.participantes || [];
+      oficiais = data.oficiais || {};
+      rebaixOfic = data.rebaixadosOficiais || [];
+      liberado = !!data.liberado;
+    } catch (e) {
+      tab.innerHTML = "<tbody><tr><td>Erro ao carregar o ranking. Tente novamente.</td></tr></tbody>";
+      return;
+    }
+  }
+
+  if (!lista.length) {
+    boxLock.hidden = true;
+    boxVivo.hidden = true;
+    tab.innerHTML = `<tbody><tr><td class="vazio esq">Ninguém enviou palpite ainda.</td></tr></tbody>`;
+    return;
+  }
+
+  if (!liberado) {
+    boxLock.hidden = false;
+    boxVivo.hidden = true;
+    boxLock.innerHTML = "<b>Palpites abrem às 21h30.</b> Até lá aparece só quem já enviou.";
+    tab.innerHTML = `<thead><tr><th class="esq">Participante</th><th>Status</th></tr></thead><tbody>` +
+      lista.map(p => `<tr class="${p.codigo === estado.codigo ? "eu" : ""}"><td class="esq">${p.nome}</td><td>${p.enviou ? "Enviado" : "Pendente"}</td></tr>`).join("") +
+      `</tbody>`;
+    return;
+  }
+
+  // Rodada liberada: busca placares ao vivo da ESPN (override manual da planilha tem prioridade)
+  const espn = await buscaPlacaresESPN();
+  const oficiaisMesclados = { ...espn.placares, ...oficiais };
+  if (!rebaixOfic.length && Object.keys(oficiaisMesclados).length > 0) {
+    const Lvivo = calculaTabelaOficial(oficiaisMesclados);
+    rebaixOfic = [Lvivo[16].clube, Lvivo[17].clube].filter(c => CANDIDATOS_Z4.includes(c));
+  }
+  renderBoxAoVivo(oficiaisMesclados, espn.status, rebaixOfic, espn.ok);
+  oficiais = oficiaisMesclados;
+
+  if (!timerAoVivo) {
+    timerAoVivo = setInterval(() => {
+      if (!document.getElementById("painelRanking").hidden) carregaRanking();
+    }, 60000);
+  }
+
+  boxLock.hidden = true;
+  const linhas = lista.map(p => {
+    let ptsJogos = 0, ptsZ4 = 0, exatos = 0, exatosZ4 = 0;
+    for (const j of DADOS.jogos) {
+      const res = pontuaJogo(p.palpites?.[j.id], oficiais[j.id], j.peso);
+      ptsJogos += res.pts;
+      if (j.rebaixamento) ptsZ4 += res.pts;
+      if (res.tipo === "exato") { exatos++; if (j.rebaixamento) exatosZ4++; }
+    }
+    const reb = pontuaRebaixados(p.rebaixados, rebaixOfic);
+    return { ...p, total: ptsJogos + reb.pts, ptsJogos, ptsZ4, ptsReb: reb.pts, exatos, exatosZ4 };
+  });
+
+  linhas.sort((a, b) => b.total - a.total || b.exatosZ4 - a.exatosZ4 || b.exatos - a.exatos || b.ptsReb - a.ptsReb || a.nome.localeCompare(b.nome));
+
+  const thead = el("thead", {},
+    el("tr", {},
+      el("th", {}, "#"),
+      el("th", { class: "esq" }, "Participante"),
+      el("th", {}, "Total"),
+      el("th", {}, "Jogos Z4"),
+      el("th", {}, "Rebaix."),
+      el("th", {}, "Exatos")
+    )
+  );
+  const tbody = el("tbody");
+  linhas.forEach((p, idx) => {
+    tbody.append(el("tr", {
+      class: "clicavel" + (p.codigo === estado.codigo ? " eu" : ""),
+      tabindex: "0",
+      title: "Ver palpites",
+      onclick: () => mostraDetalhe(p, oficiais),
+      onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostraDetalhe(p, oficiais); } }
+    },
+      el("td", {}, idx + 1),
+      el("td", { class: "esq" }, p.nome),
+      el("td", { style: "font-weight:700;color:var(--roxo)" }, p.total),
+      el("td", {}, p.ptsZ4),
+      el("td", {}, p.ptsReb),
+      el("td", {}, p.exatos)
+    ));
+  });
+  tab.replaceChildren(thead, tbody);
+}
+
+function mostraDetalhe(p, oficiais) {
+  const det = document.getElementById("detalhePalp");
+  det.hidden = false;
+  det.innerHTML = "";
+  const rebTxt = (p.rebaixados || []).length ? p.rebaixados.join(" e ") : "Não escolheu";
+  det.append(
+    el("h3", { style: "margin:0 0 4px" }, `Palpites de ${p.nome} (${p.total} pts)`),
+    el("p", { class: "h2sub", style: "margin:0 0 8px" }, `Rebaixados: ${rebTxt}` + (p.sorteio ? `. Sorteio: ${p.sorteio}` : ""))
+  );
+  const grid = el("div", { class: "detalhe-grid" });
+  for (const j of DADOS.jogos) {
+    const palp = p.palpites?.[j.id];
+    const real = oficiais[j.id];
+    const r = pontuaJogo(palp, real, j.peso);
+    const pTxt = Array.isArray(palp) ? `${palp[0]} × ${palp[1]}` : "sem palpite";
+    const realTxt = Array.isArray(real) ? ` (real ${real[0]}×${real[1]})` : "";
+    grid.append(el("div", { class: "dp-card " + (r.tipo === "pendente" ? "" : r.tipo) },
+      el("span", {}, `${j.mandante} ${pTxt} ${j.visitante}${realTxt}`),
+      el("span", { class: "dp-pts" }, r.tipo === "pendente" ? (j.peso > 1 ? j.peso + "x" : "") : `+${r.pts}`)
+    ));
+  }
+  det.append(grid);
+  det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ============================================================================
+   EVENTOS E BOOT
+   ============================================================================ */
+document.getElementById("logoBox").append(el("img", { src: LOGO_CAMP, alt: "Brasileirão 2026", class: "logo-camp" }));
+
+document.querySelectorAll(".abas button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".abas button").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+    const tab = btn.dataset.tab;
+    document.getElementById("painelPalpite").hidden = tab !== "palpite" || !estado.codigo;
+    document.getElementById("telaCodigo").hidden = tab !== "palpite" || !!estado.codigo;
+    document.getElementById("painelRanking").hidden = tab !== "ranking";
+    document.getElementById("painelRegras").hidden = tab !== "regras";
+    document.getElementById("irRes").style.display = tab === "palpite" ? "" : "none";
+    if (tab === "ranking") carregaRanking();
+  });
+});
+document.querySelector(".abas").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const bs = [...document.querySelectorAll(".abas button")];
+  const i = bs.indexOf(document.activeElement);
+  if (i < 0) return;
+  const prox = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
+  prox.focus();
+  prox.click();
+});
+document.querySelectorAll(".abas button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".abas button").forEach(x => x.tabIndex = x === b ? 0 : -1);
+}));
+
+document.getElementById("btnEntrar").addEventListener("click", () => entraComCodigo(document.getElementById("inpCodigo").value));
+document.getElementById("inpCodigo").addEventListener("keydown", e => { if (e.key === "Enter") entraComCodigo(e.target.value); });
+document.getElementById("btnSalvarTopo").addEventListener("click", salvarPalpite);
+document.getElementById("btnSalvarRodape").addEventListener("click", salvarPalpite);
+document.getElementById("btnAtualizarRank").addEventListener("click", carregaRanking);
+document.getElementById("btnBaixarImg").addEventListener("click", baixarImagemPalpite);
+document.getElementById("btnBaixarImgRodape").addEventListener("click", baixarImagemPalpite);
+
+const RES = document.getElementById("resultado");
+const BOC = document.getElementById("btnOcultar");
+function ocultarTabela(sim) {
+  RES.classList.toggle("oculto", sim);
+  BOC.setAttribute("aria-pressed", sim ? "true" : "false");
+  BOC.textContent = sim ? "Mostrar tabela" : "Esconder tabela";
+}
+BOC.addEventListener("click", () => ocultarTabela(!RES.classList.contains("oculto")));
+document.getElementById("btnMostrar").addEventListener("click", () => ocultarTabela(false));
+document.getElementById("irRes").addEventListener("click", () => RES.scrollIntoView({ behavior: "smooth" }));
+
+document.getElementById("btnLimpar").addEventListener("click", () => {
+  if (estado.bloqueado) return;
+  estado.palpites = {};
+  estado.cartoes = { vm: 0, am: null, vv: 0, av: null };
+  estado.sorteio = "";
+  estado.rebaixados = [];
+  estado.sujo = true;
+  renderTudo();
+});
+
+window.addEventListener("beforeunload", e => {
+  if (estado.sujo && !estado.bloqueado) { e.preventDefault(); e.returnValue = ""; }
+});
+
+estado.bloqueado = estaFechado();
+atualizaRelogio();
+setInterval(atualizaRelogio, 1000);
+
+const params = new URLSearchParams(location.search);
+const codUrl = params.get("c") || params.get("codigo");
+if (codUrl) entraComCodigo(codUrl);
+else if (!API_URL) carregaDemo();
+else {
+  document.getElementById("painelPalpite").hidden = true;
+  document.getElementById("telaCodigo").hidden = false;
+  document.getElementById("inpCodigo").focus();
+}
+</script>
+</body>
+</html>
